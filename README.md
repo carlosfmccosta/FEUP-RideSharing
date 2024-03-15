@@ -56,7 +56,7 @@ As a user I want to be able to see all rides currently being offered so that I c
 
 As a user I want to be able to see how far the rides offered start so I can choose the one closest to me.
 
-As a user I want to be able to request a ride somewhere so that someone can accept it if they're going the same direction.
+As a user I want to be able to request a ride somewhere so that someone can accept it if they're going in the same direction.
 
 As a user I want to be able to message the person offering the ride so I can ask if they could make small adjustements to their route.
 
