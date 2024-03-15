@@ -51,3 +51,13 @@ As a user, i want to be able to see the sigarra page of people i might hitch rid
 As a user, i want to have separate pages for ride requests and ride offers, so that i don't confuse them
 
 As a user, i want to be able to define the time/date of the rides i'm requesting, so that i can plan in advance
+
+As a user I want to be able to see all rides currently being offered so that I can see if someone is going where I want to go.
+
+As a user I want to be able to see how far the rides offered start so I can choose the one closest to me.
+
+As a user I want to be able to request a ride somewhere so that someone can accept it if they're going the same direction.
+
+As a user I want to be able to message the person offering the ride so I can ask if they could make small adjustements to their route.
+
+
