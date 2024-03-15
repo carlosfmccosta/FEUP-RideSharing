@@ -18,3 +18,36 @@ Assumption/Dependencies:
 1-Access to the Sigarra API
 
 2-Access to the Google Maps API
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+USER STORIES:
+
+As a young student, I want to be able to hitch rides so that i don't have to spend too much money on gas
+
+As a young student, I want to be able to hitch rides so that i can reduce my carbon footprint
+
+As a young student, I want to be able to hitch rides so that i can reduce my travel time
+
+As a driver, i want to be able to provide rides so that i can make others happy
+
+As a new student, i want to be able to share rides with others so that i can meet new people at FEUP
+
+As a user, i want to be able to see the sigarra page of people i might give rides to, so that i can know them better
+
+As a user, i want to be able to see the sigarra page of people i might hitch rides from, so that i can know them better 
+ 
+As a user, i want to have separate pages for ride requests and ride offers, so that i don't confuse them
+
+As a user, i want to be able to define the time/date of the rides i'm requesting, so that i can plan in advance
