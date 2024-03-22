@@ -50,8 +50,10 @@ With this app, you can:
 - **Talk** to other users.
 
 Our app makes use of the following **APIs**:
-- Access to the **Sigarra API**
-- Access to the **Google Maps API**
+- The **Sigarra API**
+- The **Google Maps SDK**
+- The **Google Routes API**
+- The **Googke Places API**
 
 
 
