@@ -31,7 +31,6 @@ Thank you!
 
 
 
-
 ## Business Modelling
 
 ### Product Vision
