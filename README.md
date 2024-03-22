@@ -1,6 +1,6 @@
 # FEUP Ridesharing Development Report
 
-Welcome to the documentation pages of the FEUP Ridesharing!
+Welcome to the documentation pages of the FEUP Ridesharing app!
 
 You can find here details about the FEUP Ridesharing, from a high-level vision to low-level implementation decisions, a kind of Software Development Report, organized by type of activities: 
 
