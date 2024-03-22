@@ -36,8 +36,8 @@ Thank you!
 
 ### Product Vision
 
-For the students of Feup, who need a ride to go home or to the university, the Feup RideSharing app is a Taxi-like platform that allows students to share their travels with other coleagues, without having to spend any money.
-Unlike other Taxi-like apps like Uber, our product is not for money gain, since the travels are completly free and it promotes kindness from its users, and the driver only uses the trip to bring other students with him, without them having to spend gas, and doesn't make the drivers make the trip for the sole purpose of taking and bringing students. In other words, both the driver and the passengers save gas and money, which leads to fewer polluting gases being emitted, contributing to sustainable development.
+For the students of FEUP, who need a ride to go home or to the university, the FEUP RideSharing app is a Taxi-like platform that allows students to share their travels with other coleagues, without having to spend any money.
+Unlike other Taxi-like apps like Uber, our travels are completly free and help the environment, as there isn't much extra gas used when giving a ride, since both the driver and the passangers would be going in the same direction.
 
 
 ### Features and Assumptions
