@@ -1,35 +1,62 @@
-# Feup RideSharing
-Our innovative and sustainable taxi app for FEUP students to help them get to and from college!
-## Our Vision
-For the students of Feup, who need a ride to go home or to the university, the Feup RideSharing app is a Taxi-like platform that allows students to share their travels with other coleagues, without having to spend any money.
-Unlike other Taxi-like apps like Uber, our product is not for money gain, since the travels are completly free and it promotes kindness from its users, and the driver only uses the trip to bring other students with him, without them having to spend gas, and doesn't make the drivers make the trip for the sole purpose of taking and bringing students. In other words, both the driver and the passengers save gas and money, which leads to fewer polluting gases being emitted, contributing to sustainable development.
+# FEUP Ridesharing Development Report
 
-#### Developers
+Welcome to the documentation pages of the FEUP Ridesharing!
 
-This project was developed by :
+You can find here details about the FEUP Ridesharing, from a high-level vision to low-level implementation decisions, a kind of Software Development Report, organized by type of activities: 
+
+* [Business modeling](#Business-Modelling) 
+  * [Product Vision](#Product-Vision)
+  * [Features and Assumptions](#Features-and-Assumptions)
+  * [Elevator Pitch](#Elevator-pitch)
+* [Requirements](#Requirements)
+  * [User stories](#User-stories)
+  * [Domain model](#Domain-model)
+* [Architecture and Design](#Architecture-And-Design)
+  * [Logical architecture](#Logical-Architecture)
+  * [Physical architecture](#Physical-Architecture)
+  * [Vertical prototype](#Vertical-Prototype)
+* [Project management](#Project-Management)
+
+Contributions are expected to be made exclusively by the initial team, but we may open them to the community, after the course, in all areas and topics: requirements, technologies, development, experimentation, testing, etc.
+
+Please contact us!
+
+Thank you!
 
 - *Alexandre Teixeira Chouzende* (up202207429@edu.fe.up.pt);
 - *Hugo Barbosa* (up202205774@edu.fe.up.pt);
 - *Carlos Ferreira Marta Carreira da Costa* (up202205908@edu.fe.up.pt);
 - *Miguel Freitas de Oliveira* (up202208340@edu.fe.up.pt);
-- *Rafael Filipe Barbosa da Costa* (up202205013@edu.fe.up.pt),
+- *Rafael Filipe Barbosa da Costa* (up202205013@edu.fe.up.pt).
 
-for ES 2023⁄24.
 
-## What can you do with the app?
 
+
+## Business Modelling
+
+### Product Vision
+
+For the students of Feup, who need a ride to go home or to the university, the Feup RideSharing app is a Taxi-like platform that allows students to share their travels with other coleagues, without having to spend any money.
+Unlike other Taxi-like apps like Uber, our product is not for money gain, since the travels are completly free and it promotes kindness from its users, and the driver only uses the trip to bring other students with him, without them having to spend gas, and doesn't make the drivers make the trip for the sole purpose of taking and bringing students. In other words, both the driver and the passengers save gas and money, which leads to fewer polluting gases being emitted, contributing to sustainable development.
+
+
+### Features and Assumptions
+
+With this app, you can:
 - **Offer** rides to other UP students that might be going the same way. 
 - **Take** rides offered by other UP students.
 - **Visualize** which rides are closest to you.
 - **Check** the student page of the students offering rides.
 - **Talk** to other users.
 
-### Assumption/Dependencies
 Our app makes use of the following **APIs**:
 - Access to the **Sigarra API**
 - Access to the **Google Maps API**
 
-### User Stories
+
+
+
+### User Stories (ESTA PARTE NÃO VAI FICAR, AS USER STORIES TÊM DE IR PARA O PROJECT BOARD)
 
 As a young student, I want to be able to hitch rides so that i don't have to spend too much money on gas.
 
@@ -61,73 +88,9 @@ As a user I want to be able to message the person offering the ride so I can ask
 
 
 
-# AQUI COMEÇA O TEMPLATE
+# FALTA FAZER O RESTO
 
 
-
-
-
-
-
-<!-- Template file for README.md for LEIC-ES-2023-24 -->
-
-> [!NOTE] In this file you can find the structure to use to document your app as a product in the README.md file. Along the file you will find guidelines that you can delete or comment
-
-# _[your product name]_ Development Report
-
-Welcome to the documentation pages of the _[your product name]_!
-
-You can find here details about the _[your product name]_, from a high-level vision to low-level implementation decisions, a kind of Software Development Report, organized by type of activities: 
-
-* [Business modeling](#Business-Modelling) 
-  * [Product Vision](#Product-Vision)
-  * [Features and Assumptions](#Features-and-Assumptions)
-  * [Elevator Pitch](#Elevator-pitch)
-* [Requirements](#Requirements)
-  * [User stories](#User-stories)
-  * [Domain model](#Domain-model)
-* [Architecture and Design](#Architecture-And-Design)
-  * [Logical architecture](#Logical-Architecture)
-  * [Physical architecture](#Physical-Architecture)
-  * [Vertical prototype](#Vertical-Prototype)
-* [Project management](#Project-Management)
-
-Contributions are expected to be made exclusively by the initial team, but we may open them to the community, after the course, in all areas and topics: requirements, technologies, development, experimentation, testing, etc.
-
-Please contact us!
-
-Thank you!
-
-*team members names and emails*
-
----
-## Business Modelling
-
-### Product Vision
-
-Start by defining a clear and concise vision for your app, to help members of the team, contributors, and users into focusing their often disparate views into a concise, visual, and short textual form. It provides a "high concept" of the product for marketers, developers, and managers.
-
-A product vision describes the essential of the product and sets the direction to where a product is headed, and what the product will deliver in the future. 
-
-**We favor a catchy and concise statement, ideally one sentence.**
-
-We suggest you use the product vision template described in the following link:
-* [How To Create A Convincing Product Vision To Guide Your Team, by uxstudioteam.com](https://uxstudioteam.com/ux-blog/product-vision/)
-
-To learn more about how to write a good product vision, please see also:
-* [Product Management: Product Vision, by ProductPlan](https://www.productplan.com/glossary/product-vision/)
-* [Vision, by scrumbook.org](http://scrumbook.org/value-stream/vision.html)
-* [How to write a vision, by dummies.com](https://www.dummies.com/business/marketing/branding/how-to-write-vision-and-mission-statements-for-your-brand/)
-* [20 Inspiring Vision Statement Examples (2019 Updated), by lifehack.org](https://www.lifehack.org/articles/work/20-sample-vision-statement-for-the-new-startup.html)
-
-
-### Features and Assumptions
-Indicate an  initial/tentative list of high-level features - high-level capabilities or desired services of the system that are necessary to deliver benefits to the users.
- - Feature XPTO - a few words to briefly describe the feature
- - Feature ABCD - ...
-...
-
-Optionally, indicate an initial/tentative list of assumptions that you are doing about the app and dependencies of the app to other systems.
 
 ### Elevator Pitch
 Draft a small text to help you quickly introduce and describe your product in a short time (lift travel time ~90 seconds) and a few words (~800 characters), a technique usually known as elevator pitch.
