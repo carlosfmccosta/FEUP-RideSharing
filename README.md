@@ -70,11 +70,11 @@ As a driver, i want to be able to provide rides so that i can make others happy.
 
 As a new student, i want to be able to share rides with others so that i can meet new people at FEUP.
 
-As a user, i want to be able to see the sigarra page of people i might give rides to, so that i can know them better.
+As a user, i want to be able to see the student information of people i might give rides to, so that i can know them better.
 
-As a user, i want to be able to see the sigarra page of people i might hitch rides from, so that i can know them better.
+As a user, i want to be able to see the student information of people i might hitch rides from, so that i can know them better.
  
-As a user, i want to have separate pages for ride requests and ride offers, so that i don't confuse them.
+As a user, i want to have the rides to be sorted by 'going to FEUP' and 'comming from FEUP', so that i don't confuse them and I can choose the right one for me easily.
 
 As a user, i want to be able to define the time/date of the rides i'm requesting, so that i can plan in advance.
 
@@ -82,9 +82,27 @@ As a user I want to be able to see all rides currently being offered so that I c
 
 As a user I want to be able to see how far the rides offered start so I can choose the one closest to me.
 
-As a user I want to be able to request a ride somewhere so that someone can accept it if they're going in the same direction.
+As a user I want to be able to text everyone I could enjoy a ride to somewhere so that someone can see it and take me there if they're going in the same direction.
 
 As a user I want to be able to message the person offering the ride so I can ask if they could make small adjustements to their route.
+
+As a user I want to message the student offering the ride so I can tell him I'm not going anymore.
+
+As a ride offerer I want to warn my passengers I am not going to take them with me anymore so they don't think the opposite and wait for me forever.
+
+As a user I want to search for people so theat I can have a private chat with them.
+
+As a user I want to cancel my place in the ride, so that I can let the driver know I am not going anymore.
+
+As a passenger I want to message the driver so I can ask for more information about him and the ride.
+
+As a user I want to see the entire ride in a map like interface so I can have a different vision to it.
+
+As a ride offerer I want to cancel the ride so that all my passangers know I am not taking them with me anymore.
+
+As a passenger I want to see the who are the other passengers of my ride so that I know who am I taking the ride with.
+
+As a user I want to see what is the ocupation and what is the model of the vehicle that will taking me.
 
 
 
