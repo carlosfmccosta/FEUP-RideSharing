@@ -174,13 +174,17 @@ In this section you should start by briefly describing the overall components of
 </p>
 
 ### Physical architecture
-The goal of this subsection is to document the high-level physical structure of the software system (machines, connections, software components installed, and their dependencies) using UML deployment diagrams (Deployment View) or component diagrams (Implementation View), separate or integrated, showing the physical structure of the system.
+We used the framework flutter to make the app, because it makes it making it more easy, since it allows to code ina simpler an easier way. This results in quicker app launch and is cost effective, and it also reduces the development time by a bunch.
 
-It should describe also the technologies considered and justify the selections made. Examples of technologies relevant for ESOF are, for example, frameworks for mobile applications (such as Flutter).
+We used SQL to implement the databases, since we are used to it, making it faster to implement and understand what we are doing. It also enures high performance, security.
 
-Example of _UML deployment diagram_ showing a _deployment view_ of the Eletronic Ticketing System (please notice that, instead of software components, one should represent their physical/executable manifestations for deployment, called artifacts in UML; the diagram should be accompanied by a short description of each node and artifact):
+We used Java to program the application beacuse it is a language that we are used to utilize, and we also already have some experience building stable and safe software using Java, so it is less painfull to think on solutions to make the software as best as it can be.
 
-![DeploymentView](https://user-images.githubusercontent.com/9655877/160592491-20e85af9-0758-4e1e-a704-0db1be3ee65d.png)
+We choose the Google OAuth API to make the Login system, because it is very trivial to use. We also used other Google APIs such as Google Maps, Google Routes and Google Places in order to create the Ride management system, since it seemed a very obvioius application of those APIs in the context of our objectives.
+
+ <p align="center" justify="center">
+  <img src="./images/deployment.png"/>
+</p>
 
 ### Vertical prototype
 To help on validating all the architectural, design and technological decisions made, we usually implement a vertical prototype, a thin vertical slice of the system integrating as much technologies we can.
