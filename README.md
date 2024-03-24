@@ -150,12 +150,11 @@ At the end, it is good to add a rough indication of the value of the user story 
 
 ### Domain model
 
-To better understand the context of the software system, it is very useful to have a simple UML class diagram with all the key concepts (names, attributes) and relationships involved of the problem domain addressed by your module. 
-Also provide a short textual description of each concept (domain class). 
+Every user can be either a driver or a passenger, meaning they can both enjoy or offer rides. The rides have information about the time and locations of the ride. The locations are associated with their decimal 
+degree coordinates. Each user can chat with other users using either private or global chats.
 
-Example:
  <p align="center" justify="center">
-  <img src="https://github.com/FEUP-LEIC-ES-2022-23/templates/blob/main/images/DomainModel.png"/>
+  <img src="./images/domainUML.png"/>
 </p>
 
 
