@@ -50,10 +50,10 @@ With this app, you can:
 - **Talk** to other users.
 
 Our app makes use of the following **APIs**:
-- The **Google accounts API**
-- The **Google Maps SDK**
-- The **Google Routes API**
-- The **Googke Places API**
+- **Google OAuth**
+- **Google Maps**
+- **Google Routes**
+- **Googke Places**
 
 
 
