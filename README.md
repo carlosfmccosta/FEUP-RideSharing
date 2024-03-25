@@ -85,7 +85,7 @@ As a user I want to see the entire ride in a map like interface so I can have a 
 
 As a driver I want to cancel the ride so that all my passangers know I am not taking them with me anymore.
 
-As a user I want to see what is the ocupation and what is the model of the vehicle that will taking me.
+As a user I want to see what is the ocupation and what is the model of the vehicle that will taking me so that I don't get in the wrong car.
 
 ### ACEPTANCE TESTS (TAMBÉM NÃO VAI FICAR)
 
@@ -95,17 +95,40 @@ As a student,
 I want to be able to hitch rides
 so that i don't have to spend too much money on gas.
 
+
 Scenario: Hitching a ride already available
-
 Given that there is a ride available
-
 and I am logged in
-
 When I accept the ride
-
 Then the other user will be notified
 
 
+
+Feature: Check users student information
+
+As a user,
+I want to be able to see the student information of other users,
+so that I can know them better.
+
+Background:
+Given I am logged in
+
+Scenario: Checking the student information of the driver
+Given I have accepted a ride
+When I select the profile of the driver
+Then I can see all his student information
+
+Scenario: Checking the student information of the passenger as the driver
+Given I have offered a ride
+and another user accepted my ride
+When I select the profile of that user
+Then I can see all his student information
+
+Scenario: Checking the student information of the other passengers as a passenger
+Given I have accepted a ride
+and other users have accepted the same ride
+When I select the profiles of the other users
+I can see all their student information
 
 
 
@@ -113,17 +136,24 @@ Feature: Providing rides
 
 As a driver, 
 i want to be able to provide rides so that 
-i can help the environment.
+I can help the environment.
 
 
 Scenario: Creating a ride
-
 Given I am logged in
-
 When I create a new ride
-
 Then all other users will be able so see the ride offered
 
+
+Feature:Checking all available rides
+As a user
+I want to be able to see all rides currently being offered
+so that I can see if someone is going where I want to go.
+
+Scenario:Checking all available rides
+Given I am logged in
+When I select “See all offered rides”
+Then I will be able to see a screen with all rides currently being offered
 
 
 Feature:Sorting offered rides
@@ -132,21 +162,126 @@ As a user,
 i want to have the rides to be sorted by 'going to FEUP' and 'coming from FEUP',
 so that I don't confuse them and I can choose the right one for me easily.
 
+
 Background:
 Given there are rides being offered
 
-
 Scenario: Sorting by ‘going to FEUP’
-
 When I choose to sort by ‘going to FEUP’
-
 Then only the rides that go to FEUP show on my screen
 
 Scenario: Sorting by ‘coming from FEUP’
-
 When I choose to sort by ‘coming from FEUP’
-
 Then only the rides that start in FEUP show on my screen
+
+Feature: Global chat
+
+As a user,
+I want to be able to text everyone I could enjoy a ride to somewhere
+so that someone can see it and take me there if they're going in the same direction.
+
+
+Scenario: Sending a message to the global chat.
+Given that I am logged in
+and I have selected the global chat
+When I send a message
+Then all other users will be notified and will be able to see the message
+
+
+Feature: Check distance to the ride’s starting point
+As a user
+I want to be able to see how far the rides offered start
+so that I can choose the one closest to me.
+
+Scenario:Checking the distance to the ride’s starting point
+Given I am logged in
+and there is at least one ride being offered
+When I select that ride
+Then I can see how far it starts 
+and how long it would take me to get there
+
+
+Feature: Private chat
+As a user
+I want to be able to have private chats with other users
+so that I can communicate with them if needed.
+
+Background:
+Given that I am logged in
+
+Scenario: Starting a private chat with the driver as a passenger
+Given that I have accepted a ride
+When I select my drivers profile
+Then I can send him private messages
+
+Scenario: Starting a private chat with a passenger as a driver
+Given that I am offering a ride
+and another user accepted that ride
+When I select that users profile
+Then I can start a private chat with them
+
+
+
+Feature: Cancel place in ride
+As a user 
+I want to cancel my place in the ride, 
+so that I can let the driver know I am not going anymore.
+
+
+Scenario: Canceling my place in a ride
+Given that I am logged in
+and I have previously accepted a ride
+When I select that ride offer
+Then I can cancel my place in it
+and the driver will be notified
+
+
+
+
+Feature: Cancel ride offer
+As a driver
+I want to cancel the ride 
+so that all my passengers know I am not taking them with me anymore.
+
+
+Scenario: Canceling ride offer
+Given that I am logged in
+and I have a currently active ride offer
+When I select that ride offer
+Then I can cancel that ride
+and the ride will be removed
+and the passengers will be notified.
+
+
+
+Feature: Ride map
+As a user 
+I want to see the entire ride in a map like interface 
+so that I can have a different vision to it.
+
+Background:
+Given that I am logged in
+
+Scenario: Map of all rides
+When I select the map
+Then I should be able to see the starting place of all rides offered
+
+Scenario: Map of one ride
+When I select a specific ride
+and select the map
+Then I can see the path of that ride on the map
+
+
+
+Feature: Ride vehicle information
+As a user 
+I want to see what is the occupation and what is the model of the vehicle that will take me so that I don’t get in the wrong car
+
+Scenario: Checking the details of the car
+Given that I am logged in
+and I have accepted a ride
+When I select that ride
+Then I can see the details of the car and it’s occupation
 
 
 
