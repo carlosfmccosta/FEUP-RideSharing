@@ -75,9 +75,7 @@ As a user I want to be able to see how far the rides offered start so that I can
 
 As a user I want to be able to text everyone I could enjoy a ride to somewhere so that someone can see it and take me there if they're going in the same direction.
 
-As a user I want to be able to message the person offering the ride so I can ask if they could make small adjustements to their route.
-
-As a ride offerer I want to be able to send private messages to the users that accepted it so that I can communicate with them if needed.
+As a user I want to be able to have private chats with other users so that I can comunicate with them if needed.
 
 As a user I want to search for people so that I can have a private chat with them.
 
