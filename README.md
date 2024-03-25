@@ -102,9 +102,13 @@ I want to be able to hitch rides
 so that i don't have to spend too much money on gas.
 
 Scenario: Hitching a ride already available
+
 Given that there is a ride available
+
 and I am logged in
+
 When I accept the ride
+
 Then the other user will be notified
 
 
@@ -119,8 +123,11 @@ i can help the environment.
 
 
 Scenario: Creating a ride
+
 Given I am logged in
+
 When I create a new ride
+
 Then all other users will be able so see the ride offered
 
 
@@ -134,12 +141,17 @@ so that I don't confuse them and I can choose the right one for me easily.
 Background:
 Given there are rides being offered
 
+
 Scenario: Sorting by ‘going to FEUP’
+
 When I choose to sort by ‘going to FEUP’
+
 Then only the rides that go to FEUP show on my screen
 
 Scenario: Sorting by ‘coming from FEUP’
+
 When I choose to sort by ‘coming from FEUP’
+
 Then only the rides that start in FEUP show on my screen
 
 
