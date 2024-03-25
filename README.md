@@ -87,8 +87,6 @@ As a user I want to see the entire ride in a map like interface so I can have a 
 
 As a ride offerer I want to cancel the ride so that all my passangers know I am not taking them with me anymore.
 
-As a passenger I want to see the who are the other passengers of my ride so that I know who am I taking the ride with.
-
 As a user I want to see what is the ocupation and what is the model of the vehicle that will taking me.
 
 ### ACEPTANCE TESTS (TAMBÉM NÃO VAI FICAR)
