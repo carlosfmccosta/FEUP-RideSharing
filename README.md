@@ -65,9 +65,7 @@ As a young student, I want to be able to hitch rides so that i can reduce my car
 
 As a driver, i want to be able to provide rides so that i can help the environment.
 
-As a user, i want to be able to see the student information of people i might give rides to, so that i can know them better.
-
-As a user, i want to be able to see the student information of people i might hitch rides from, so that i can know them better.
+As a user, i want to be able to see the student information of other users, so that i can know them better.
  
 As a user, i want to have the rides to be sorted by 'going to FEUP' and 'comming from FEUP', so that i don't confuse them and I can choose the right one for me easily.
 
