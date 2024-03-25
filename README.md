@@ -83,7 +83,7 @@ As a user I want to cancel my place in the ride, so that I can let the driver kn
 
 As a user I want to see the entire ride in a map like interface so I can have a different vision to it.
 
-As a ride offerer I want to cancel the ride so that all my passangers know I am not taking them with me anymore.
+As a driver I want to cancel the ride so that all my passangers know I am not taking them with me anymore.
 
 As a user I want to see what is the ocupation and what is the model of the vehicle that will taking me.
 
