@@ -60,15 +60,10 @@ Our app makes use of the following **APIs**:
 
 ### User Stories (ESTA PARTE NÃO VAI FICAR, AS USER STORIES TÊM DE IR PARA O PROJECT BOARD)
 
-As a young student, I want to be able to hitch rides so that i don't have to spend too much money on gas.
 
 As a young student, I want to be able to hitch rides so that i can reduce my carbon footprint.
 
-As a young student, I want to be able to hitch rides so that i can reduce my travel time.
-
-As a driver, i want to be able to provide rides so that i can make others happy.
-
-As a new student, i want to be able to share rides with others so that i can meet new people at FEUP.
+As a driver, i want to be able to provide rides so that i can help the environment.
 
 As a user, i want to be able to see the student information of people i might give rides to, so that i can know them better.
 
@@ -76,25 +71,19 @@ As a user, i want to be able to see the student information of people i might hi
  
 As a user, i want to have the rides to be sorted by 'going to FEUP' and 'comming from FEUP', so that i don't confuse them and I can choose the right one for me easily.
 
-As a user, i want to be able to define the time/date of the rides i'm requesting, so that i can plan in advance.
-
 As a user I want to be able to see all rides currently being offered so that I can see if someone is going where I want to go.
 
-As a user I want to be able to see how far the rides offered start so I can choose the one closest to me.
+As a user I want to be able to see how far the rides offered start so that I can choose the one closest to me.
 
 As a user I want to be able to text everyone I could enjoy a ride to somewhere so that someone can see it and take me there if they're going in the same direction.
 
 As a user I want to be able to message the person offering the ride so I can ask if they could make small adjustements to their route.
 
-As a user I want to message the student offering the ride so I can tell him I'm not going anymore.
+As a ride offerer I want to be able to send private messages to the users that accepted it so that I can communicate with them if needed.
 
-As a ride offerer I want to warn my passengers I am not going to take them with me anymore so they don't think the opposite and wait for me forever.
-
-As a user I want to search for people so theat I can have a private chat with them.
+As a user I want to search for people so that I can have a private chat with them.
 
 As a user I want to cancel my place in the ride, so that I can let the driver know I am not going anymore.
-
-As a passenger I want to message the driver so I can ask for more information about him and the ride.
 
 As a user I want to see the entire ride in a map like interface so I can have a different vision to it.
 
@@ -104,6 +93,54 @@ As a passenger I want to see the who are the other passengers of my ride so that
 
 As a user I want to see what is the ocupation and what is the model of the vehicle that will taking me.
 
+### ACEPTANCE TESTS (TAMBÉM NÃO VAI FICAR)
+
+Feature: Hitch a ride
+
+As a student, 
+I want to be able to hitch rides
+so that i don't have to spend too much money on gas.
+
+Scenario: Hitching a ride already available
+Given that there is a ride available
+and I am logged in
+When I accept the ride
+Then the other user will be notified
+
+
+
+
+
+Feature: Providing rides
+
+As a driver, 
+i want to be able to provide rides so that 
+i can help the environment.
+
+
+Scenario: Creating a ride
+Given I am logged in
+When I create a new ride
+Then all other users will be able so see the ride offered
+
+
+
+Feature:Sorting offered rides
+
+As a user,
+i want to have the rides to be sorted by 'going to FEUP' and 'coming from FEUP',
+so that I don't confuse them and I can choose the right one for me easily.
+
+Background:
+Given there are rides being offered
+
+Scenario: Sorting by ‘going to FEUP’
+When I choose to sort by ‘going to FEUP’
+Then only the rides that go to FEUP show on my screen
+
+Scenario: Sorting by ‘coming from FEUP’
+When I choose to sort by ‘coming from FEUP’
+Then only the rides that start in FEUP show on my screen
 
 
 
