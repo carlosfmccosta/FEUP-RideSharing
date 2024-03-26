@@ -16,8 +16,8 @@ CREATE TABLE location (
 );
 
 CREATE TABLE user (
-    student_number VARCHAR(20) PRIMARY KEY,
-    username VARCHAR(50) NOT NULL,
+    username VARCHAR(50) PRIMARY KEY,
+    student_number VARCHAR(20) NOT NULL,
     password VARCHAR(50) NOT NULL,
     name VARCHAR(100) NOT NULL,
     email VARCHAR(100),
