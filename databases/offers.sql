@@ -26,7 +26,7 @@ CREATE TABLE user (
 );
 
 CREATE TABLE ride (
-    driver VARCHAR(20) PRIMARY KEY  REFERENCES user(student_number),
+    driver VARCHAR(50) PRIMARY KEY  REFERENCES user(username),
     capacity NUMERIC(5,2),
     vehicle VARCHAR(50),
     start_latitude NUMERIC(9,6),
