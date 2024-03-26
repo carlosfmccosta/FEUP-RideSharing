@@ -1,3 +1,12 @@
+DROP TABLE IF EXISTS location
+DROP TABLE IF EXISTS user
+DROP TABLE IF EXISTS ride
+
+
+.mode columns
+.headers on
+PRAGMA foreign_keys=ON;
+
 CREATE TABLE location (
     latitude NUMERIC(9,6) NOT NULL CHECK (latitude >= -90 AND latitude <= 90),
     longitude NUMERIC(9,6) NOT NULL CHECK (longitude >= -180 AND longitude <= 180),
