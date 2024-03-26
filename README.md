@@ -58,7 +58,7 @@ Our app makes use of the following **APIs**:
 
 
 
-### User Stories (ESTA PARTE NÃO VAI FICAR, AS USER STORIES TÊM DE IR PARA O PROJECT BOARD)
+### User Stories
 
 
 As a young student, I want to be able to hitch rides so that i can reduce my carbon footprint.
@@ -87,7 +87,7 @@ As a driver I want to cancel the ride so that all my passangers know I am not ta
 
 As a user I want to see what is the ocupation and what is the model of the vehicle that will taking me so that I don't get in the wrong car.
 
-### ACEPTANCE TESTS (TAMBÉM NÃO VAI FICAR)
+### Aceptance Tests
 
 Feature: Hitch a ride
 
