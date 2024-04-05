@@ -132,3 +132,22 @@ You can find below information and references related with the project managemen
   * plans: screenshots of Github Projects board at begin and end of each iteration;
   * retrospectives: meeting notes in a document in the repository;
  
+ 
+ ### Sprint 0
+ 
+ #### Retrospectives
+
+- What went well?
+  - We have been able to plan what we want to achieve with our application, having created mockups and UML models that give a good visual image of our goals;
+  - We have been able to work as a team and we feel that there is a spirit that can allow us to evolve as a team;
+  - We were also able to divide up the tasks in a balanced way;
+
+- What didn’t go so well?
+  - We didn't have time to create a vertical prototype of our application, or to create access to the APIs we're going to use.
+  - There was not enough focus from all the team members.
+  - Somethimes we felt that there was not sufficient communication between the team members.
+
+- What have we learned?
+
+
+- What still puzzles us?
