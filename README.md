@@ -145,9 +145,15 @@ You can find below information and references related with the project managemen
 - What didn’t go so well?
   - We didn't have time to create a vertical prototype of our application, or to create access to the APIs we're going to use.
   - There was not enough focus from all the team members.
-  - Somethimes we felt that there was not sufficient communication between the team members.
+  - Somethimes we felt that there was not sufficient organization between the team members.
 
 - What have we learned?
-
+  - We learned that brainstorming about the ideas and how we would do the app really puts us up to understand when something makes sense or if it is too complex to do, or even about the fit of functionalities.
+  - We learned that good preparation leads to a better development.
+  - We also learned that we allways need to be carefull with what we are turning in as a release.
 
 - What still puzzles us?
+  - How to best implement what we wanna do?
+  - Is what we planned to do really doable until the final release date?
+
+### Sprint 1
