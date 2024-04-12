@@ -161,7 +161,7 @@ You can find below information and references related with the project managemen
 #### Planning
 
  <p align="center" justify="center">
-  <img src="./images/deployment.png"/>
+  <img src="./images/SprintPlanning_1.png"/>
 </p>
 
 #### Closure
