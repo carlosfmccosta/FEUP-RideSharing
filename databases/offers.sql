@@ -2,7 +2,6 @@ DROP TABLE IF EXISTS location;
 DROP TABLE IF EXISTS user;
 DROP TABLE IF EXISTS ride;
 
-
 .mode columns
 .headers on
 PRAGMA foreign_keys=ON;
@@ -22,13 +21,14 @@ CREATE TABLE user (
     name VARCHAR(100) NOT NULL,
     email VARCHAR(100),
     phone VARCHAR(20),
-    number NUMERIC(2,1)
+    number NUMERIC(2,1),
+    vehicle VARCHAR(50),
+    plate VARCHAR(50)
 );
 
 CREATE TABLE ride (
     driver VARCHAR(50) PRIMARY KEY  REFERENCES user(username),
     capacity NUMERIC(5,2),
-    vehicle VARCHAR(50),
     start_latitude NUMERIC(9,6),
     start_longitude NUMERIC(9,6),
     end_latitude NUMERIC(9,6),
