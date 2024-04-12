@@ -157,3 +157,27 @@ You can find below information and references related with the project managemen
   - Is what we planned to do really doable until the final release date?
 
 ### Sprint 1
+
+#### Planning
+
+ <p align="center" justify="center">
+  <img src="./images/SprintPlanning_1.png"/>
+</p>
+
+#### Closure
+
+
+
+#### Retrospectives
+
+- What went well?
+
+
+- What didn’t go so well?
+
+
+- What have we learned?
+
+
+- What still puzzles us?
+
