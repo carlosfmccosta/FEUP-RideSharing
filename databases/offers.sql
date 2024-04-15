@@ -17,12 +17,10 @@ CREATE TABLE location (
 CREATE TABLE user (
     username VARCHAR(50) PRIMARY KEY,
     student_number VARCHAR(20) NOT NULL,
-    password VARCHAR(50) NOT NULL,
     name VARCHAR(100) NOT NULL,
     email VARCHAR(100),
     phone VARCHAR(20),
     number NUMERIC(2,1),
-    vehicle VARCHAR(50),
     plate VARCHAR(50)
 );
 
