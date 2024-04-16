@@ -176,7 +176,8 @@ class _MyHomePageState extends State<MyHomePage> {
               SizedBox(height: 10),
               TextField(
                 controller: durationController,
-                decoration: InputDecoration(labelText: 'Duration (HH:MM:SS)'),
+                decoration: InputDecoration(labelText: 'Duration'),
+                keyboardType: TextInputType.number,
               ),
               SizedBox(height: 10),
               TextField(
@@ -214,7 +215,7 @@ class _MyHomePageState extends State<MyHomePage> {
     String endCity = endCityController.text;
     String carPlate = carPlateController.text;
     String departure = departureController.text;
-    String duration = durationController.text;
+    int duration = int.tryParse(durationController.text) ?? 0;
     String arrival = arrivalController.text;
 
 
