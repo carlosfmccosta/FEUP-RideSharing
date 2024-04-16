@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "442384554824",
+    "project_id": "frideshara",
+    "storage_bucket": "frideshara.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:442384554824:android:93647b29e53e9f9b83b17d",
+        "android_client_info": {
+          "package_name": "com.example.flutter.feup_ridesharing.feup_ridesharing"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBnB8oMWhPMgmhdfh40xWcS8OVYs6FdVOc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

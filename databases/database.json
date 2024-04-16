@@ -1,0 +1,94 @@
+{
+    "users": [
+      {
+        "username": "alexandre",
+        "student_number": "202207429",
+        "name": "Alexandre Chouzende",
+        "email": "up202207429@edu.fe.up.pt",
+        "phone": "924485842",
+        "description": "aaaaa"
+      },
+      {
+        "username": "hugo",
+        "student_number": "202205774",
+        "name": "Hugo Barbosa",
+        "email": "up202205774@edu.fe.up.pt",
+        "phone": "960417714",
+        "description": "aaaaa"
+      },
+      {
+        "username": "carlos",
+        "student_number": "202205908",
+        "name": "Carlos Costa",
+        "email": "up202205908@edu.fe.up.pt",
+        "phone": "964939247",
+        "description": "aaaaa"
+      },
+      {
+        "username": "miguel",
+        "student_number": "202208340",
+        "name": "Miguel Oliveira",
+        "email": "up202208340@edu.fe.up.pt",
+        "phone": "934786636",
+        "description": "aaaaa"
+      },
+      {
+        "username": "rafael",
+        "student_number": "202205013",
+        "name": "Rafael Costa",
+        "email": "up202205013@edu.fe.up.pt",
+        "phone": "919856697",
+        "description": "aaaaa"
+      }
+    ],
+    "rides": [
+        {
+          "driver": "alexandre",
+          "capacity": 4,
+          "current_ocupation": 0,
+          "start_latitude": 41.1496,
+          "start_longitude": -8.6109,
+          "end_latitude": 38.7223,
+          "end_longitude": -9.1393,
+          "departure": "2024-03-26 09:00:00",
+          "arrival": "2024-03-26 12:00:00",
+          "duration": 10800
+        },
+        {
+          "driver": "hugo",
+          "capacity": 3,
+          "current_ocupation": 0,
+          "start_latitude": 41.1336,
+          "start_longitude": -8.6176,
+          "end_latitude": 41.5331,
+          "end_longitude": -8.6215,
+          "departure": "2024-03-26 10:00:00",
+          "arrival": "2024-03-26 15:00:00",
+          "duration": 18000
+        },
+        {
+          "driver": "carlos",
+          "capacity": 2,
+          "current_ocupation": 0,
+          "start_latitude": 38.7223,
+          "start_longitude": -9.1393,
+          "end_latitude": 41.1496,
+          "end_longitude": -8.6109,
+          "departure": "2024-03-26 11:00:00",
+          "arrival": "2024-03-26 14:00:00",
+          "duration": 10800
+        },
+        {
+          "driver": "miguel",
+          "capacity": 3,
+          "current_ocupation": 0,
+          "start_latitude": 41.5331,
+          "start_longitude": -8.6215,
+          "end_latitude": 41.1496,
+          "end_longitude": -8.6109,
+          "departure": "2024-03-26 12:00:00",
+          "arrival": "2024-03-26 17:00:00",
+          "duration": 18000
+        }
+      ]
+    }
