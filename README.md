@@ -181,3 +181,6 @@ You can find below information and references related with the project managemen
 
 - What still puzzles us?
 
+## References
+
+The inicial body of this app is from a google codelab written by Filip Hrácek: [Your first Flutter app Google Codelab](https://codelabs.developers.google.com/codelabs/flutter-codelab-first?hl=en#8)
