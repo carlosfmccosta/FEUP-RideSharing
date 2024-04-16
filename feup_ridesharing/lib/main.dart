@@ -83,7 +83,7 @@ class _MyHomePageState extends State<MyHomePage> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Create a Ride',
+                'Offer a Ride',
                 style: Theme.of(context).textTheme.headline6,
               ),
               SizedBox(height: 20),
@@ -241,7 +241,7 @@ class _MyHomePageState extends State<MyHomePage> {
     };
 
     // Push the ride data to the Firebase database
-    ridesRef.push().set(rideData).then((_) {
+    ridesRef.child(rideId.toString()).set(rideData).then((_) {
       // Data added successfully
       print('Ride data added to the database');
     }).catchError((error) {
