@@ -39,6 +39,37 @@ class MyHomePage extends StatefulWidget {
 
 class _MyHomePageState extends State<MyHomePage> {
 
+  final TextEditingController driverController = TextEditingController();
+  final TextEditingController capacityController = TextEditingController();
+  final TextEditingController occupationController = TextEditingController();
+  final TextEditingController startLatitudeController = TextEditingController();
+  final TextEditingController startLongitudeController = TextEditingController();
+  final TextEditingController endLatitudeController = TextEditingController();
+  final TextEditingController endLongitudeController = TextEditingController();
+  final TextEditingController startCityController = TextEditingController();
+  final TextEditingController endCityController = TextEditingController();
+  final TextEditingController carPlateController = TextEditingController();
+  final TextEditingController departureController = TextEditingController();
+  final TextEditingController durationController = TextEditingController();
+  final TextEditingController arrivalController = TextEditingController();
+
+  @override
+  void dispose() {
+    driverController.dispose();
+    capacityController.dispose();
+    occupationController.dispose();
+    startLatitudeController.dispose();
+    startLongitudeController.dispose();
+    endLatitudeController.dispose();
+    endLongitudeController.dispose();
+    startCityController.dispose();
+    endCityController.dispose();
+    carPlateController.dispose();
+    departureController.dispose();
+    durationController.dispose();
+    arrivalController.dispose();
+    super.dispose();
+  }
 
   void _openForm() {
     showModalBottomSheet(
@@ -53,32 +84,36 @@ class _MyHomePageState extends State<MyHomePage> {
             children: [
               Text(
                 'Create a Ride',
-                style: Theme.of(context).textTheme.titleLarge,
+                style: Theme.of(context).textTheme.headline6,
               ),
               SizedBox(height: 20),
               // Form field for driver (username)
               TextField(
+                controller: driverController,
                 decoration: InputDecoration(labelText: 'Driver (Username)'),
               ),
               SizedBox(height: 10),
               // Form field for capacity
               TextField(
+                controller: capacityController,
                 decoration: InputDecoration(labelText: 'Capacity'),
                 keyboardType: TextInputType.number,
               ),
               SizedBox(height: 10),
               // Form field for current occupation
               TextField(
+                controller: occupationController,
                 decoration: InputDecoration(labelText: 'Current Occupation'),
                 keyboardType: TextInputType.number,
               ),
               SizedBox(height: 10),
-              // Form fields for start and end coordinates
+              // Form fields for start coordinates
               Text('Start Coordinates:'),
               Row(
                 children: [
                   Expanded(
                     child: TextField(
+                      controller: startLatitudeController,
                       decoration: InputDecoration(labelText: 'Latitude'),
                       keyboardType: TextInputType.numberWithOptions(decimal: true),
                     ),
@@ -86,6 +121,7 @@ class _MyHomePageState extends State<MyHomePage> {
                   SizedBox(width: 10),
                   Expanded(
                     child: TextField(
+                      controller: startLongitudeController,
                       decoration: InputDecoration(labelText: 'Longitude'),
                       keyboardType: TextInputType.numberWithOptions(decimal: true),
                     ),
@@ -93,11 +129,13 @@ class _MyHomePageState extends State<MyHomePage> {
                 ],
               ),
               SizedBox(height: 10),
+              // Form fields for end coordinates
               Text('End Coordinates:'),
               Row(
                 children: [
                   Expanded(
                     child: TextField(
+                      controller: endLatitudeController,
                       decoration: InputDecoration(labelText: 'Latitude'),
                       keyboardType: TextInputType.numberWithOptions(decimal: true),
                     ),
@@ -105,6 +143,7 @@ class _MyHomePageState extends State<MyHomePage> {
                   SizedBox(width: 10),
                   Expanded(
                     child: TextField(
+                      controller: endLongitudeController,
                       decoration: InputDecoration(labelText: 'Longitude'),
                       keyboardType: TextInputType.numberWithOptions(decimal: true),
                     ),
@@ -114,41 +153,43 @@ class _MyHomePageState extends State<MyHomePage> {
               SizedBox(height: 10),
               // Form fields for start and end cities
               TextField(
+                controller: startCityController,
                 decoration: InputDecoration(labelText: 'Start City'),
               ),
               SizedBox(height: 10),
               TextField(
+                controller: endCityController,
                 decoration: InputDecoration(labelText: 'End City'),
               ),
               SizedBox(height: 10),
               // Form field for car plate
               TextField(
+                controller: carPlateController,
                 decoration: InputDecoration(labelText: 'Car Plate'),
               ),
               SizedBox(height: 10),
               // Form fields for departure, duration, and arrival
               TextField(
+                controller: departureController,
                 decoration: InputDecoration(labelText: 'Departure (YYYY-MM-DD HH:MM:SS)'),
               ),
               SizedBox(height: 10),
               TextField(
+                controller: durationController,
                 decoration: InputDecoration(labelText: 'Duration (HH:MM:SS)'),
               ),
               SizedBox(height: 10),
               TextField(
+                controller: arrivalController,
                 decoration: InputDecoration(labelText: 'Arrival (YYYY-MM-DD HH:MM:SS)'),
               ),
               SizedBox(height: 20),
               ElevatedButton(
-                onPressed: () {
-                  // Handle form submission here
-                  Navigator.pop(context); // Close the form
-                },
+                onPressed: _submitForm,
                 child: Text('Submit'),
               ),
               ElevatedButton(
                 onPressed: () {
-                  // Handle form submission here
                   Navigator.pop(context); // Close the form
                 },
                 child: Text('Cancel'),
@@ -159,6 +200,61 @@ class _MyHomePageState extends State<MyHomePage> {
       },
     );
   }
+
+
+  void _submitForm() {
+    String driver = driverController.text;
+    int capacity = int.tryParse(capacityController.text) ?? 0;
+    int occupation = int.tryParse(occupationController.text) ?? 0;
+    double startLatitude = double.tryParse(startLatitudeController.text) ?? 0.0;
+    double startLongitude = double.tryParse(startLongitudeController.text) ?? 0.0;
+    double endLatitude = double.tryParse(endLatitudeController.text) ?? 0.0;
+    double endLongitude = double.tryParse(endLongitudeController.text) ?? 0.0;
+    String startCity = startCityController.text;
+    String endCity = endCityController.text;
+    String carPlate = carPlateController.text;
+    String departure = departureController.text;
+    String duration = durationController.text;
+    String arrival = arrivalController.text;
+
+
+    int rideId = DateTime.now().millisecondsSinceEpoch;
+
+    // Create a reference to the Firebase database
+    DatabaseReference ridesRef = FirebaseDatabase.instance.reference().child('rides');
+
+    // Create a data structure representing the ride information
+    Map<String, dynamic> rideData = {
+      'driver': driver,
+      'capacity': capacity,
+      'current_occupation': occupation,
+      'start_latitude': startLatitude,
+      'start_longitude': startLongitude,
+      'end_latitude': endLatitude,
+      'end_longitude': endLongitude,
+      'start_city': startCity,
+      'end_city': endCity,
+      'car_plate': carPlate,
+      'departure': departure,
+      'arrival': arrival,
+      'duration': duration,
+    };
+
+    // Push the ride data to the Firebase database
+    ridesRef.push().set(rideData).then((_) {
+      // Data added successfully
+      print('Ride data added to the database');
+    }).catchError((error) {
+      // Error occurred while adding data
+      print('Error adding ride data: $error');
+    });
+
+    Navigator.pop(context);
+  }
+
+
+
+
 
   @override
   Widget build(BuildContext context) {
