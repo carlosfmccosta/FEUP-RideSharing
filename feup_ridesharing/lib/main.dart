@@ -21,10 +21,10 @@ class MyApp extends StatelessWidget {
     return ChangeNotifierProvider(
       create: (context) => MyAppState(),
       child: MaterialApp(
-        title: 'Feup Ridesharing',
+        debugShowCheckedModeBanner: false,
         theme: ThemeData(
           useMaterial3: true,
-          colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepOrange),
+          colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue),
         ),
         home: MyHomePage(),
       ),
@@ -259,20 +259,94 @@ class _MyHomePageState extends State<MyHomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text('Feup RideSharing'),
+      backgroundColor: Color(0xFF555481),
+      body: Column(
+        children: [
+          CustomAppBarTop(), // Custom app bar goes here
+          Expanded(
+            child: ReadRides(), // Main content goes here
+          ),
+        ],
       ),
-      body: ReadRides(),
-
       floatingActionButton: FloatingActionButton(
         onPressed: _openForm,
         child: Icon(Icons.add),
       ),
-
+      bottomNavigationBar: CustomAppBarBottom(),
     );
   }
 }
 
+class CustomAppBarBottom extends StatelessWidget{
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            Colors.black,
+            Colors.grey.withOpacity(0.7), // Light purple with opacity// Solid light purple
+          ],
+        ),
+      ),
+      padding: EdgeInsets.fromLTRB(16.0, 20.0, 16.0, 16.0), // Adjust the padding here
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          IconButton(
+            onPressed: () {
+              // Add onPressed callback for any actions on the right side
+            },
+            icon: Icon(Icons.message), // Example icon
+            color: Colors.white, // Set desired color for icon
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+
 class MyAppState extends ChangeNotifier {
 
 }
+
+
+
+class CustomAppBarTop extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            Colors.black,
+            Colors.grey.withOpacity(0.7), // Light purple with opacity// Solid light purple
+          ],
+        ),
+      ),
+      padding: EdgeInsets.fromLTRB(16.0, 20.0, 16.0, 16.0), // Adjust the padding here
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          // Left side of the app bar (profile pic)
+          CircleAvatar(
+          ),
+          // Right side of the app bar (other elements)
+          IconButton(
+            onPressed: () {
+              // Add onPressed callback for any actions on the right side
+            },
+            icon: Icon(Icons.settings), // Example icon
+            color: Colors.white, // Set desired color for icon
+          ),
+        ],
+      ),
+    );
+  }
+}
+
