@@ -50,6 +50,9 @@ class _ReadRides extends State<ReadRides> with ChangeNotifier{
           allRides.add(rideMap);
         }
       } else {}
+      setState(() {
+        build(context);
+      });
       notifyListeners();
     });
   }
