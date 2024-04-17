@@ -166,7 +166,9 @@ You can find below information and references related with the project managemen
 
 #### Closure
 
-
+ <p align="center" justify="center">
+  <img src="./images/sprint1_conclusion.png"/>
+</p>
 
 #### Retrospectives
 
