@@ -173,15 +173,31 @@ You can find below information and references related with the project managemen
 #### Retrospectives
 
 - What went well?
-
+  - We were able to connect the database to the application via an external server(firebase);
+  - We were then able to carry out operations that fetch data from it and operations that display it on the user's screen;
+  - Furthermore, we learned a little about how to use Flutter.
 
 - What didn’t go so well?
-
-
+  - We had a lot of trouble understanding how to connect the database to the app via firebase;
+  - We had problems understanding how to use flutter;
+  - We had problems making changes to the database from inside the app, particularly making it possible for a user to add new rides.
+  - We didn't pay attention to what actually needed to be delivered in this sprint.
+  
 - What have we learned?
-
+  - We have learned that it is extremely important to manage the time we have to solve our problems;
+  - We also learned that "keeping quiet is useless", i.e. we should raise our doubts and problems related to the use of Flutter and the use of APIs in the project as soon as possible.
 
 - What still puzzles us?
+- How to use flutter?
+- How to connect an external API to the application?
+- How to use the functions of the added APIs?
+- How to organize the code to avoid smelly code?
+- How to make the application responsive?
+- How to make code fluid and responsible?
+
+- What now?
+  - We're going to focus as much as possible on ensuring that all the APIs and the database connection work, so as to ensure that any problems we have are just flutter;
+  - We'll be more careful about what we deliver at the end of the sprint.
 
 ## References
 
