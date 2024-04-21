@@ -24,11 +24,14 @@ class _ReadRides extends State<ReadRides> with ChangeNotifier{
 
   void _activateListeners() {
     _database.child("rides").onValue.listen((event) {
+      if(event.snapshot.value == null){
+        print("snapshot event null!!");
+      }
       if(event.snapshot.value != null) {
         print("snapshot event not null");
-        final rides = event.snapshot.value as List<dynamic>;
+        final rides = event.snapshot.value as Map<dynamic, dynamic>;
         allRides.clear();
-        for (final ride in rides) {
+        for (final ride in rides.values) {
           final driver = ride['driver'] as String;
           final capacity = ride['capacity'] as int;
           final occupation = ride['current_ocupation'] as int;
