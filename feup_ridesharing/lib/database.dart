@@ -40,6 +40,7 @@ class _ReadRides extends State<ReadRides> with ChangeNotifier{
           final start_city = ride['start_city'] as String;
           final end_city = ride['end_city'] as String;
           final car_plate = ride['car_plate'] as String;
+          final fromFeup = ride['fromFeup'] as bool;
           print(driver);
           final rideMap = {
             'driver':driver,
@@ -49,7 +50,8 @@ class _ReadRides extends State<ReadRides> with ChangeNotifier{
             'arrival':arrival,
             'start_city': start_city,
             'end_city': end_city,
-            'car_plate': car_plate
+            'car_plate': car_plate,
+            'fromFeup': fromFeup
           };
           allRides.add(rideMap);
         }
@@ -95,10 +97,11 @@ class _ReadRides extends State<ReadRides> with ChangeNotifier{
               child: ListTile(
                 title: Text(ride['driver'].toString().toUpperCase(), style: TextStyle(color: Colors.white),),
                 subtitle: Text(
-                    'Capacity: ${ride['capacity']}, Current: ${ride['occupation']}', style: TextStyle(color: Colors.white)),
-                trailing: Text('${ride['departure']}', style: TextStyle(color: Colors.white)),
+                    'Capacity: ${ride['capacity']}, Current: ${ride['occupation']} \n From: ${ride['start_city']}, \n To: ${ride['end_city']}', style: TextStyle(color: Colors.white)),
+                trailing: Text('Departure: ${ride['departure']} \n Car Plate: ${ride['car_plate']}', style: TextStyle(color: Colors.white)),
                 onTap: () {
                   //Add here code to open a ride
+                  //Page should show more info about the ride, have a button to open the map and have a button to accept the ride that will notify the driver and update the current occupation on the database
               },
               ),
             ),
