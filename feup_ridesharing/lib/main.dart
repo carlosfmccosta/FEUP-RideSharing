@@ -1,12 +1,13 @@
 import 'package:feup_ridesharing/firebase_options.dart';
 import 'package:feup_ridesharing/singn_in_screen.dart';
+import 'package:firebase_database/firebase_database.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'database.dart';
 
 
-/*
+
 void main() async{
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
@@ -26,13 +27,13 @@ class MyApp extends StatelessWidget {
           useMaterial3: true,
           colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue),
         ),
-        home: SignInScreen(),//MyHomePage(),
+        home: MyHomePage(),
       ),
     );
   }
 }
-*/
 
+/*
 void main() {
   runApp(MyApp());
 }
@@ -51,8 +52,8 @@ class MyApp extends StatelessWidget {
     );
   }
 }
+*/
 
-/*
 class MyHomePage extends StatefulWidget {
   @override
   State<MyHomePage> createState() => _MyHomePageState();
@@ -61,7 +62,7 @@ class MyHomePage extends StatefulWidget {
 class _MyHomePageState extends State<MyHomePage> {
 
 
-  /*
+
   final TextEditingController driverController = TextEditingController();
   final TextEditingController capacityController = TextEditingController();
   final TextEditingController occupationController = TextEditingController();
@@ -275,7 +276,7 @@ class _MyHomePageState extends State<MyHomePage> {
 
     Navigator.pop(context);
   }
-      */
+
 
 
   @override
@@ -373,5 +374,3 @@ class CustomAppBarTop extends StatelessWidget {
     );
   }
 }
-
-*/
