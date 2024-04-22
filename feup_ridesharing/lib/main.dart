@@ -1,12 +1,12 @@
-import 'package:english_words/english_words.dart';
 import 'package:feup_ridesharing/firebase_options.dart';
+import 'package:feup_ridesharing/singn_in_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:firebase_core/firebase_core.dart';
-import 'package:firebase_database/firebase_database.dart';
 import 'database.dart';
 
 
+/*
 void main() async{
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
@@ -26,12 +26,33 @@ class MyApp extends StatelessWidget {
           useMaterial3: true,
           colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue),
         ),
-        home: MyHomePage(),
+        home: SignInScreen(),//MyHomePage(),
       ),
     );
   }
 }
+*/
 
+void main() {
+  runApp(MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'FlutterFire Samples',
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(
+        primarySwatch: Colors.indigo,
+        brightness: Brightness.dark,
+      ),
+      home: SignInScreen(),
+    );
+  }
+}
+
+/*
 class MyHomePage extends StatefulWidget {
   @override
   State<MyHomePage> createState() => _MyHomePageState();
@@ -40,7 +61,7 @@ class MyHomePage extends StatefulWidget {
 class _MyHomePageState extends State<MyHomePage> {
 
 
-  /**
+  /*
   final TextEditingController driverController = TextEditingController();
   final TextEditingController capacityController = TextEditingController();
   final TextEditingController occupationController = TextEditingController();
@@ -353,3 +374,4 @@ class CustomAppBarTop extends StatelessWidget {
   }
 }
 
+*/
