@@ -76,6 +76,7 @@ class _MyHomePageState extends State<MyHomePage> {
   final TextEditingController departureController = TextEditingController();
   final TextEditingController durationController = TextEditingController();
   final TextEditingController arrivalController = TextEditingController();
+  final TextEditingController fromFeupController = TextEditingController();
 
   @override
   void dispose() {
@@ -92,6 +93,7 @@ class _MyHomePageState extends State<MyHomePage> {
     departureController.dispose();
     durationController.dispose();
     arrivalController.dispose();
+    fromFeupController.dispose();
     super.dispose();
   }
 
@@ -185,6 +187,19 @@ class _MyHomePageState extends State<MyHomePage> {
                 controller: endCityController,
                 decoration: InputDecoration(labelText: 'End City'),
               ),
+              Row(
+                children: [
+                  Text('From FEUP?'),
+                  Checkbox(
+                    value: fromFeupController.text.isNotEmpty ? fromFeupController.text.toLowerCase() == 'true' : false,
+                    onChanged: (value) {
+                      setState(() {
+                        fromFeupController.text = value.toString();
+                      });
+                    },
+                  ),
+                ],
+              ),
               SizedBox(height: 10),
               // Form field for car plate
               TextField(
@@ -241,6 +256,7 @@ class _MyHomePageState extends State<MyHomePage> {
     String departure = departureController.text;
     int duration = int.tryParse(durationController.text) ?? 0;
     String arrival = arrivalController.text;
+    bool fromFeup = fromFeupController.text.isNotEmpty ? fromFeupController.text.toLowerCase() == 'true' : false;
 
 
     int rideId = DateTime.now().millisecondsSinceEpoch;
@@ -252,7 +268,7 @@ class _MyHomePageState extends State<MyHomePage> {
     Map<String, dynamic> rideData = {
       'driver': driver,
       'capacity': capacity,
-      'current_occupation': occupation,
+      'current_ocupation': occupation,
       'start_latitude': startLatitude,
       'start_longitude': startLongitude,
       'end_latitude': endLatitude,
@@ -263,6 +279,7 @@ class _MyHomePageState extends State<MyHomePage> {
       'departure': departure,
       'arrival': arrival,
       'duration': duration,
+      'fromFeup': fromFeup,
     };
 
     // Push the ride data to the Firebase database
@@ -292,9 +309,7 @@ class _MyHomePageState extends State<MyHomePage> {
         ],
       ),
       floatingActionButton: FloatingActionButton(
-        onPressed: () {
-          //_openForm,
-        },
+        onPressed: _openForm,
         child: Icon(Icons.add),
       ),
       bottomNavigationBar: CustomAppBarBottom(),
