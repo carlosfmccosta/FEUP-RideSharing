@@ -101,7 +101,10 @@ class _ReadRides extends State<ReadRides> with ChangeNotifier{
                 trailing: Text('Departure: ${ride['departure']} \n Car Plate: ${ride['car_plate']}', style: TextStyle(color: Colors.white)),
                 onTap: () {
                   //Add here code to open a ride
-                  //Page should show more info about the ride, have a button to open the map and have a button to accept the ride that will notify the driver and update the current occupation on the database
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => RideDetailsPage(ride: ride)),
+                  );
               },
               ),
             ),
@@ -109,6 +112,98 @@ class _ReadRides extends State<ReadRides> with ChangeNotifier{
         },
       )
           : Center(child:Text('No rides available. '))
+    );
+  }
+}
+
+
+
+class RideDetailsPage extends StatelessWidget {
+  final _displayText = 'Ride';
+  final Map<String, dynamic> ride;
+  const RideDetailsPage({Key? key, required this.ride}) : super(key: key);
+
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Color(0xFF555481),
+      appBar: AppBar(
+        backgroundColor: Color(0xFF555481),
+        title: Text(_displayText + ride['driver'].toString().toUpperCase(), style: TextStyle(color: Colors.white)),
+        actions: [
+          Padding(
+            padding: const EdgeInsets.only(right: 16.0),
+          ),
+        ],
+      ),
+      body: SingleChildScrollView( // Use SingleChildScrollView for long content
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // Driver Information
+            Text(
+              'Driver: ${ride['driver'].toString().toUpperCase()}',
+              style: TextStyle(fontSize: 18.0, color: Colors.white),
+            ),
+            SizedBox(height: 8.0),
+            Text('Car Plate: ${ride['car_plate']}',
+              style: TextStyle(color: Colors.white),),
+            SizedBox(height: 16.0),
+
+            // Ride Information
+            Text(
+              'Departure Time: ${ride['departure']}',
+              style: TextStyle(fontSize: 16.0, color: Colors.white),
+            ),
+            SizedBox(height: 8.0),
+            // Add logic to calculate arrival time if available in data
+            Text('Arrival Time: Not implemented yet',
+            style: TextStyle(color: Colors.white),),  // Replace with actual arrival time if possible
+            SizedBox(height: 8.0),
+            Text('Duration: Not implemented yet',
+            style: TextStyle(color: Colors.white),),  // Assuming duration is in minutes
+            SizedBox(height: 8.0),
+            Text('Capacity: ${ride['capacity']}, Current: ${ride['occupation']}',
+            style: TextStyle(color: Colors.white),),
+            SizedBox(height: 16.0),
+
+            // Route Information
+            Text(
+              'Origin: ${ride['start_city']}',
+              style: TextStyle(fontSize: 16.0, color: Colors.white),
+            ),
+            SizedBox(height: 8.0),
+            Text('Destination: ${ride['end_city']}',
+            style: TextStyle(color: Colors.white),),
+            SizedBox(height: 16.0),
+
+            // Buttons
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: [
+                ElevatedButton(
+                  onPressed: () {
+                    // Open map functionality (assuming you have latitude/longitude data)
+                    // You can use packages like url_launcher to open system maps app
+                  },
+                  child: Text('Open in Maps'),
+                ),
+                ElevatedButton(
+                  onPressed: () {
+                    // Join Ride functionality (assuming there's available space and backend integration)
+                    // This might involve showing a confirmation dialog or error message
+                  },
+                  child: Text(
+                    ride['occupation'] == ride['capacity'] ? 'Ride Full' : 'Join Ride',
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
