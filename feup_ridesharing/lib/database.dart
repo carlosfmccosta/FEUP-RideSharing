@@ -137,7 +137,7 @@ class RideDetailsPage extends StatelessWidget {
           ),
         ],
       ),
-      body: SingleChildScrollView( // Use SingleChildScrollView for long content
+      body: SingleChildScrollView(
         padding: const EdgeInsets.all(16.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -158,12 +158,11 @@ class RideDetailsPage extends StatelessWidget {
               style: TextStyle(fontSize: 16.0, color: Colors.white),
             ),
             SizedBox(height: 8.0),
-            // Add logic to calculate arrival time if available in data
             Text('Arrival Time: Not implemented yet',
-            style: TextStyle(color: Colors.white),),  // Replace with actual arrival time if possible
+            style: TextStyle(color: Colors.white),),  // Get arrival time from maps in the future
             SizedBox(height: 8.0),
             Text('Duration: Not implemented yet',
-            style: TextStyle(color: Colors.white),),  // Assuming duration is in minutes
+            style: TextStyle(color: Colors.white),),  //Get duration from maps
             SizedBox(height: 8.0),
             Text('Capacity: ${ride['capacity']}, Current: ${ride['occupation']}',
             style: TextStyle(color: Colors.white),),
@@ -185,15 +184,13 @@ class RideDetailsPage extends StatelessWidget {
               children: [
                 ElevatedButton(
                   onPressed: () {
-                    // Open map functionality (assuming you have latitude/longitude data)
-                    // You can use packages like url_launcher to open system maps app
+                    // Open map functionality
                   },
                   child: Text('Open in Maps'),
                 ),
                 ElevatedButton(
                   onPressed: () {
-                    // Join Ride functionality (assuming there's available space and backend integration)
-                    // This might involve showing a confirmation dialog or error message
+                    // Join Ride functionality
                   },
                   child: Text(
                     ride['occupation'] == ride['capacity'] ? 'Ride Full' : 'Join Ride',
