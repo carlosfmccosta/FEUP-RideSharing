@@ -15,19 +15,11 @@
       },
       "oauth_client": [
         {
-          "client_id": "442384554824-01d40kjr072mr28mrpjn8d4l74hn6njh.apps.googleusercontent.com",
+          "client_id": "442384554824-i50r78mhl2q9lu74l06tbneuckc4ii9r.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
             "package_name": "com.example.flutter.feup_ridesharing.feup_ridesharing",
-            "certificate_hash": "81bc43a66fa95e5e81fd3c4bbaac7968e77bb91d"
-          }
-        },
-        {
-          "client_id": "442384554824-hu9qjc64bv3ajmsa1qbnnddj5f1mqjec.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "com.example.flutter.feup_ridesharing.feup_ridesharing",
-            "certificate_hash": "345da58c421b917775931362e503166e580e3b40"
+            "certificate_hash": "80de86a1e353a7e5795e56ea0f1fa20d6c9ae058"
           }
         },
         {
