@@ -103,10 +103,14 @@ class _MyHomePageState extends State<MyHomePage> {
       isScrollControlled: true,
       builder: (context) {
         return SingleChildScrollView(
-          padding: EdgeInsets.all(20),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
+          padding: EdgeInsets.only(
+            bottom: MediaQuery.of(context).viewInsets.bottom,
+          ),
+          child: Padding(
+            padding: EdgeInsets.all(20),
+            child: Column (
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
                 'Offer a Ride',
@@ -235,6 +239,7 @@ class _MyHomePageState extends State<MyHomePage> {
                 child: Text('Cancel'),
               ),
             ],
+          ),
           ),
         );
       },
