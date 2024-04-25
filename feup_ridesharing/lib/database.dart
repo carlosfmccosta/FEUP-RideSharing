@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_database/firebase_database.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 
 
 class ReadRides extends StatefulWidget {
@@ -41,6 +42,7 @@ class _ReadRides extends State<ReadRides> with ChangeNotifier{
           final end_city = ride['end_city'] as String;
           final car_plate = ride['car_plate'] as String;
           final fromFeup = ride['fromFeup'] as bool;
+          final userId = ride['userId'] as String;
           print(driver);
           final rideMap = {
             'driver':driver,
@@ -51,7 +53,8 @@ class _ReadRides extends State<ReadRides> with ChangeNotifier{
             'start_city': start_city,
             'end_city': end_city,
             'car_plate': car_plate,
-            'fromFeup': fromFeup
+            'fromFeup': fromFeup,
+            'userId' : userId
           };
           allRides.add(rideMap);
         }
@@ -103,7 +106,7 @@ class _ReadRides extends State<ReadRides> with ChangeNotifier{
                   //Add here code to open a ride
                   Navigator.push(
                     context,
-                    MaterialPageRoute(builder: (context) => RideDetailsPage(ride: ride)),
+                    MaterialPageRoute(builder: (context) => RideDetailsPage(ride: ride, userId: FirebaseAuth.instance.currentUser?.uid,)),
                   );
               },
               ),
@@ -121,7 +124,9 @@ class _ReadRides extends State<ReadRides> with ChangeNotifier{
 class RideDetailsPage extends StatelessWidget {
   final _displayText = 'Ride: ';
   final Map<String, dynamic> ride;
-  const RideDetailsPage({Key? key, required this.ride}) : super(key: key);
+  String? userId;
+
+  RideDetailsPage({Key? key, required this.ride,required this.userId}) : super(key: key);
 
 
   @override
@@ -190,7 +195,16 @@ class RideDetailsPage extends StatelessWidget {
                 ),
                 ElevatedButton(
                   onPressed: () {
-                    // Join Ride functionality
+                    if(userId != ride['userId']){
+                      // Join Ride functionality
+                    }
+                    else{
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text('Cant join your own ride.', style: TextStyle(color: Colors.red),),
+                        )
+                      );
+                    }
                   },
                   child: Text(
                     ride['occupation'] == ride['capacity'] ? 'Ride Full' : 'Join Ride',
