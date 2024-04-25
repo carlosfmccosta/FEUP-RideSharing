@@ -213,9 +213,7 @@ void submitForm(
 
   User? currentUser = FirebaseAuth.instance.currentUser;
 
-  String? uid = currentUser?.uid;
-
-  //ON LOGOUT ALL RIDES OFFERED BY THE USER SHOULD BE DELETED
+  String? email = currentUser?.email;
 
   String driver = driverController.text;
   int capacity = int.tryParse(capacityController.text) ?? 0;
@@ -253,7 +251,7 @@ void submitForm(
     'arrival': arrival,
     'duration': duration,
     'fromFeup': fromFeup,
-    'UserId' : uid,
+    'userEmail' : email,
     'passengers' : passengers
   };
 

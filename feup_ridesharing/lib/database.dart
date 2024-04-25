@@ -42,7 +42,7 @@ class _ReadRides extends State<ReadRides> with ChangeNotifier{
           final end_city = ride['end_city'] as String;
           final car_plate = ride['car_plate'] as String;
           final fromFeup = ride['fromFeup'] as bool;
-          final userId = ride['userId'] as String;
+          final userEmail = ride['userEmail'] as String;
           print(driver);
           final rideMap = {
             'driver':driver,
@@ -54,7 +54,7 @@ class _ReadRides extends State<ReadRides> with ChangeNotifier{
             'end_city': end_city,
             'car_plate': car_plate,
             'fromFeup': fromFeup,
-            'userId' : userId
+            'userEmail' : userEmail
           };
           allRides.add(rideMap);
         }
@@ -106,7 +106,7 @@ class _ReadRides extends State<ReadRides> with ChangeNotifier{
                   //Add here code to open a ride
                   Navigator.push(
                     context,
-                    MaterialPageRoute(builder: (context) => RideDetailsPage(ride: ride, userId: FirebaseAuth.instance.currentUser?.uid,)),
+                    MaterialPageRoute(builder: (context) => RideDetailsPage(ride: ride, userEmail: FirebaseAuth.instance.currentUser?.email,)),
                   );
               },
               ),
@@ -124,9 +124,9 @@ class _ReadRides extends State<ReadRides> with ChangeNotifier{
 class RideDetailsPage extends StatelessWidget {
   final _displayText = 'Ride: ';
   final Map<String, dynamic> ride;
-  String? userId;
+  String? userEmail;
 
-  RideDetailsPage({Key? key, required this.ride,required this.userId}) : super(key: key);
+  RideDetailsPage({Key? key, required this.ride,required this.userEmail}) : super(key: key);
 
 
   @override
@@ -195,7 +195,7 @@ class RideDetailsPage extends StatelessWidget {
                 ),
                 ElevatedButton(
                   onPressed: () {
-                    if(userId != ride['userId']){
+                    if(userEmail != ride['userEmail']){
                       // Join Ride functionality
                     }
                     else{
