@@ -119,7 +119,7 @@ class _ReadRides extends State<ReadRides> with ChangeNotifier{
 
 
 class RideDetailsPage extends StatelessWidget {
-  final _displayText = 'Ride';
+  final _displayText = 'Ride: ';
   final Map<String, dynamic> ride;
   const RideDetailsPage({Key? key, required this.ride}) : super(key: key);
 
@@ -130,7 +130,7 @@ class RideDetailsPage extends StatelessWidget {
       backgroundColor: Color(0xFF555481),
       appBar: AppBar(
         backgroundColor: Color(0xFF555481),
-        title: Text(_displayText + ride['driver'].toString().toUpperCase(), style: TextStyle(color: Colors.white)),
+        title: Text(_displayText, style: TextStyle(color: Colors.white)),
         actions: [
           Padding(
             padding: const EdgeInsets.only(right: 16.0),

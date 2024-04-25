@@ -211,6 +211,11 @@ void submitForm(
     TextEditingController arrivalController,
     TextEditingController fromFeupController,
     ) {
+
+  User? currentUser = FirebaseAuth.instance.currentUser;
+
+  String? uid = currentUser?.uid;
+
   String driver = driverController.text;
   int capacity = int.tryParse(capacityController.text) ?? 0;
   int occupation = int.tryParse(occupationController.text) ?? 0;
@@ -229,7 +234,7 @@ void submitForm(
   int rideId = DateTime.now().millisecondsSinceEpoch;
 
   // Create a reference to the Firebase database
-  DatabaseReference ridesRef = FirebaseDatabase.instance.reference().child('rides');
+  DatabaseReference ridesRef = FirebaseDatabase.instance.ref().child('rides');
 
   // Create a data structure representing the ride information
   Map<String, dynamic> rideData = {
@@ -247,6 +252,7 @@ void submitForm(
     'arrival': arrival,
     'duration': duration,
     'fromFeup': fromFeup,
+    'UserId' : uid,
   };
 
   // Push the ride data to the Firebase database
