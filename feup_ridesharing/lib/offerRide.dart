@@ -156,7 +156,7 @@ void openForm(BuildContext context) {
                   SizedBox(height: 20),
                   ElevatedButton(
                     onPressed: () {
-                      submitForm(context, driverController, capacityController, occupationController,
+                      submitForm(context, driverController, capacityController,
                           startLatitudeController, startLongitudeController, endLatitudeController,
                           endLongitudeController, startCityController, endCityController, carPlateController,
                           departureController, durationController, arrivalController, fromFeupController);
@@ -198,7 +198,6 @@ void submitForm(
     BuildContext context,
     TextEditingController driverController,
     TextEditingController capacityController,
-    TextEditingController occupationController,
     TextEditingController startLatitudeController,
     TextEditingController startLongitudeController,
     TextEditingController endLatitudeController,
@@ -214,11 +213,10 @@ void submitForm(
 
   User? currentUser = FirebaseAuth.instance.currentUser;
 
-  String? uid = currentUser?.uid;
+  String? email = currentUser?.email;
 
   String driver = driverController.text;
   int capacity = int.tryParse(capacityController.text) ?? 0;
-  int occupation = int.tryParse(occupationController.text) ?? 0;
   double startLatitude = double.tryParse(startLatitudeController.text) ?? 0.0;
   double startLongitude = double.tryParse(startLongitudeController.text) ?? 0.0;
   double endLatitude = double.tryParse(endLatitudeController.text) ?? 0.0;
@@ -235,12 +233,13 @@ void submitForm(
 
   // Create a reference to the Firebase database
   DatabaseReference ridesRef = FirebaseDatabase.instance.ref().child('rides');
+  List<String> passengers = [];
 
   // Create a data structure representing the ride information
   Map<String, dynamic> rideData = {
     'driver': driver,
     'capacity': capacity,
-    'current_ocupation': occupation,
+    'current_ocupation': passengers.length,
     'start_latitude': startLatitude,
     'start_longitude': startLongitude,
     'end_latitude': endLatitude,
@@ -252,7 +251,8 @@ void submitForm(
     'arrival': arrival,
     'duration': duration,
     'fromFeup': fromFeup,
-    'UserId' : uid,
+    'userEmail' : email,
+    'passengers' : passengers
   };
 
   // Push the ride data to the Firebase database
