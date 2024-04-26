@@ -78,17 +78,12 @@ class _MyHomePageState extends State<MyHomePage> {
           ),
         ],
       ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () {
-          openForm(context);
-        },
-        child: Icon(Icons.add),
-      ),
-      bottomNavigationBar: CustomAppBarBottom(),
+      bottomNavigationBar: NewBottomBar(),
     );
   }
 }
 
+/*
 class CustomAppBarBottom extends StatelessWidget{
   @override
   Widget build(BuildContext context) {
@@ -98,7 +93,7 @@ class CustomAppBarBottom extends StatelessWidget{
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            Colors.black,
+            Colors.white,
             Colors.grey.withOpacity(0.7), // Light purple with opacity// Solid light purple
           ],
         ),
@@ -109,17 +104,17 @@ class CustomAppBarBottom extends StatelessWidget{
         children: [
           IconButton(
             onPressed: () {
-              // Add onPressed callback for any actions on the right side
+
             },
             icon: Icon(Icons.message), // Example icon
-            color: Colors.white, // Set desired color for icon
+            color: Colors.black, // Set desired color for icon
           ),
         ],
       ),
     );
   }
 }
-
+*/
 
 class MyAppState extends ChangeNotifier {
 
@@ -136,26 +131,51 @@ class CustomAppBarTop extends StatelessWidget {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            Colors.black,
-            Colors.grey.withOpacity(0.7), // Light purple with opacity// Solid light purple
+            Colors.grey.withOpacity(0.6),
+            Colors.grey.withOpacity(0.7)
           ],
         ),
       ),
-      padding: EdgeInsets.fromLTRB(16.0, 20.0, 16.0, 16.0), // Adjust the padding here
+      padding: EdgeInsets.fromLTRB(16.0, 20.0, 16.0, 10.0), // Adjust the padding here
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           // Left side of the app bar (profile pic)
-          CircleAvatar(
-          ),
+          IconButton(onPressed: (){
+            //PAGINA DE USER AQUI HUGO
+          }, icon: Icon(Icons.account_circle, size: 40.0,), color: Colors.white),
           // Right side of the app bar (other elements)
-          IconButton(
-            onPressed: () {
-              // Add onPressed callback for any actions on the right side
-            },
-            icon: Icon(Icons.settings), // Example icon
-            color: Colors.white, // Set desired color for icon
-          ),
+        ],
+      ),
+    );
+  }
+}
+
+
+class NewBottomBar extends StatelessWidget{
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            Colors.grey.withOpacity(0.6),
+            Colors.grey.withOpacity(0.7) // Light purple with opacity// Solid light purple
+          ],
+        ),
+      ),
+      padding: EdgeInsets.fromLTRB(16.0, 20.0, 16.0, 10.0), // Adjust the padding here
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          IconButton(onPressed: (){
+
+          }, icon: Icon(Icons.message, size: 40,), color: Colors.white,),
+          IconButton(onPressed: (){
+            openForm(context);
+          }, icon: Icon(Icons.add_box, size: 45,), color: Colors.white,)
         ],
       ),
     );

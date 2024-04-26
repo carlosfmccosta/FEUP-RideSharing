@@ -89,8 +89,8 @@ class _ReadRides extends State<ReadRides> with ChangeNotifier{
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                   colors: [
-                    Colors.black,
-                    Colors.grey.withOpacity(0.7),
+                    Color(0xFF35345D),
+                    Color(0xFF35345D),
                   ]
                 )
               ),
