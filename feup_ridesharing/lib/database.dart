@@ -8,6 +8,8 @@ import 'package:firebase_auth/firebase_auth.dart';
 
 
 class ReadRides extends StatefulWidget {
+  get allRides => _ReadRides().allRides;
+
   @override
   _ReadRides createState() => _ReadRides();
 }
@@ -201,7 +203,7 @@ class RideDetailsPage extends StatelessWidget {
                     else{
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(
-                          content: Text('Cant join your own ride.', style: TextStyle(color: Colors.red),),
+                          content: Text('Can not join your own ride.', style: TextStyle(color: Colors.red),),
                         )
                       );
                     }
