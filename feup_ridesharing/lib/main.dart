@@ -171,7 +171,7 @@ class NewBottomBar extends StatelessWidget{
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           IconButton(onPressed: (){
-
+            Navigator.push(context, MaterialPageRoute(builder: (context) => MessagePage()));
           }, icon: Icon(Icons.message, size: 40,), color: Colors.white,),
           IconButton(onPressed: (){
             openForm(context);
@@ -249,6 +249,112 @@ class ProfilePage extends StatelessWidget {
           child: Text('Edit Profile'),)
           ],
         ),
+      ),
+    );
+  }
+}
+
+
+class MessagePage extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    // Your profile page UI goes here
+    return Scaffold(
+      backgroundColor: Color(0xFF555481),
+      appBar: AppBar(title: Text('Chat', style: TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.bold),), centerTitle: true,backgroundColor: Color(0xFF555481), leading: IconButton(icon: Icon(Icons.arrow_back_ios_sharp), color: Colors.white, onPressed: (){Navigator.pop(context);},),),
+      body: Padding(
+        padding: const EdgeInsets.all(8.0),
+        child: Column(
+          children: [
+            Expanded(
+              child: ListView(
+                children: [
+                  // Example message bubbles
+                  MessageBubble(
+                    message: 'Hello!',
+                    isMe: false,
+                  ),
+                  MessageBubble(
+                    message: 'Hi there!',
+                    isMe: true,
+                  ),
+                  MessageBubble(
+                    message: 'How are you?',
+                    isMe: false,
+                  ),
+                  MessageBubble(
+                    message: 'I\'m fine, thanks!',
+                    isMe: true,
+                  ),
+                  // Add more message bubbles as needed
+                ],
+              ),
+            ),
+            // Input field for sending messages
+            MessageInputField(),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class MessageBubble extends StatelessWidget {
+  final String message;
+  final bool isMe;
+
+  const MessageBubble({required this.message, required this.isMe});
+
+  @override
+  Widget build(BuildContext context) {
+    return Align(
+      alignment: isMe ? Alignment.centerRight : Alignment.centerLeft,
+      child: Container(
+        margin: EdgeInsets.symmetric(vertical: 5),
+        padding: EdgeInsets.symmetric(horizontal: 15, vertical: 10),
+        decoration: BoxDecoration(
+          color: isMe ? Colors.blue : Colors.grey, //diferentes cores para mensagem enviada ou recebida
+          borderRadius: BorderRadius.circular(20),
+        ),
+        child: Text(
+          message,
+          style: TextStyle(
+            color: Colors.white,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class MessageInputField extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+      color: Color(0xFF555481),
+      child: Row(
+        children: [
+          Expanded(
+            child: TextField(
+              decoration: InputDecoration(
+                hintText: 'Type your message...',
+                hintStyle: TextStyle(color: Colors.white),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(25),
+                ),
+              ),
+            ),
+          ),
+          SizedBox(width: 10),
+          IconButton(
+            icon: Icon(Icons.send),
+            color: Colors.white,
+            onPressed: () {
+              // Handle sending message
+            },
+          ),
+        ],
       ),
     );
   }
