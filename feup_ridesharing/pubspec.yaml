@@ -21,6 +21,9 @@ dependencies:
   google_sign_in: ^6.2.1
   font_awesome_flutter: ^10.7.0
   cloud_firestore: ^4.15.8
+  firebase_auth_mocks: ^0.13.0
+  google_sign_in_mocks: ^0.3.0
+  firebase_database_mocks: ^0.6.1
 
 dev_dependencies:
   mockito: ^5.4.4

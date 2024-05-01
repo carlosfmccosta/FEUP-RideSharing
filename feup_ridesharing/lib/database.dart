@@ -8,6 +8,9 @@ import 'package:firebase_auth/firebase_auth.dart';
 
 
 class ReadRides extends StatefulWidget {
+  final FirebaseDatabase database;
+  ReadRides(this.database);
+
   get allRides => _ReadRides().allRides;
 
   @override
@@ -16,17 +19,17 @@ class ReadRides extends StatefulWidget {
 
 class _ReadRides extends State<ReadRides> with ChangeNotifier{
   final _displayText = 'All Rides: ';
-  final _database = FirebaseDatabase.instance.ref();
+  //final _database = FirebaseDatabase.instance.ref();
   List<Map<String, dynamic>> allRides = [];
 
   @override
   void initState() {
     super.initState();
-    _activateListeners();
+    _activateListeners(widget.database.ref());
   }
 
-  void _activateListeners() {
-    _database.child("rides").onValue.listen((event) {
+  void _activateListeners(DatabaseReference databaseRef) {
+    databaseRef.child("rides").onValue.listen((event) {
       if(event.snapshot.value == null){
         print("snapshot event null!!");
       }

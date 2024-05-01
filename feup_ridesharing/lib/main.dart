@@ -64,7 +64,7 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {
-
+  final FirebaseDatabase database = FirebaseDatabase.instance;
 
   @override
   Widget build(BuildContext context) {
@@ -74,7 +74,7 @@ class _MyHomePageState extends State<MyHomePage> {
         children: [
           CustomAppBarTop(), // Custom app bar goes here
           Expanded(
-            child: ReadRides(), // Main content goes here
+            child: ReadRides(database), // Main content goes here
           ),
         ],
       ),
