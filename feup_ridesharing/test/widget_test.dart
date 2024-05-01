@@ -13,7 +13,7 @@ import 'package:feup_ridesharing/main.dart';
 void main() {
   testWidgets('Counter increments smoke test', (WidgetTester tester) async {
     // Build our app and trigger a frame.
-    await tester.pumpWidget(MyApp(user: /*Não sei o que escrever aqui*/ )); //const
+    await tester.pumpWidget(MyApp(user: /* É PRECISO USAR MOCKS PARA SIMULAR UM USER */ )); //const
 
     // Verify that our counter starts at 0.
     expect(find.text('0'), findsOneWidget);
