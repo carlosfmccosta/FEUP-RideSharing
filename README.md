@@ -185,6 +185,59 @@ At this phase, instead of a complete user story, you can simply implement a smal
   - We're going to focus as much as possible on ensuring that all the APIs and the database connection work, so as to ensure that any problems we have are just flutter;
   - We'll be more careful about what we deliver at the end of the sprint.
 
+
+### Sprint 2
+
+#### Planning
+
+ <p align="center" justify="center">
+  <img src="./images/SprintPlanning_2.png"/>
+</p>
+
+#### Product Backlog Refinement
+
+ <p align="center" justify="center">
+  <img src="./images/SprintBacklogRefinement_2.png"/>
+</p>
+
+#### Closure
+
+ <p align="center" justify="center">
+  <img src="./images/sprint2_conclusion.png"/>
+</p>
+
+#### Retrospectives
+
+- What went well?
+  - We managed to make some unit tests, in order to test our code;
+  - Google login is now working perfectly;
+  - We finaly added a bunch of value incremented to the app in the sprint;
+  - We worked properly as a team;
+  - Furthermore, we have solved all our API related technical problems.
+
+- What didn’t go so well?
+  - We had trouble putting the unit tests to work properly;
+  - We still have some difficulties in knowing how to use flutter;
+  - We did less than we wanted and expected.
+  
+- What have we learned?
+  - We have learned that it is extremely important to manage the time we have to solve our problems;
+  - We also learned that "keeping quiet is useless", i.e. we should raise our doubts and problems related to the use of Flutter and the use of APIs in the project as soon as possible.
+
+- What still puzzles us?
+  - How to use flutter?
+  - How to properly use the functions of the added APIs?
+  - How to organize the code to avoid smelly code?
+  - How to make the application responsive?
+  - How to make code fluid and responsible?
+
+- What now?
+  - We're going to focus on making the unit tests to work.
+  - we will also focus on increase the speed of our work.
+  - We still need to work better as a team.
+
+
+
 ## References
 
 The inicial body of this app is from a google codelab written by Filip Hrácek: [Your first Flutter app Google Codelab](https://codelabs.developers.google.com/codelabs/flutter-codelab-first?hl=en#8)
