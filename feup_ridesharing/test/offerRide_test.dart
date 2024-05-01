@@ -1,24 +1,153 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mockito/mockito.dart';
-import 'package:firebase_auth/firebase_auth.dart';
-import 'package:firebase_database/firebase_database.dart';
-import '../lib/offerRide.dart';
+import 'package:feup_ridesharing/offerRide.dart'; // Import your offerRide.dart file
+// Import other dependencies as needed
 
 class MockBuildContext extends Mock implements BuildContext {}
 
-class MockFirebaseAuth extends Mock implements FirebaseAuth {}
-
-class MockUser extends Mock implements User {}
-
-class MockFirebaseDatabase extends Mock implements FirebaseDatabase {}
-
-class MockDatabaseReference extends Mock implements DatabaseReference {}
-
 void main() {
+  late TextEditingController driverController;
+  late TextEditingController capacityController;
+  late TextEditingController startLatitudeController;
+  late TextEditingController startLongitudeController;
+  late TextEditingController endLatitudeController;
+  late TextEditingController endLongitudeController;
+  late TextEditingController startCityController;
+  late TextEditingController endCityController;
+  late TextEditingController carPlateController;
+  late TextEditingController departureController;
+  late TextEditingController durationController;
+  late TextEditingController arrivalController;
+  late TextEditingController fromFeupController;
+
+  setUp(() {
+    driverController = TextEditingController();
+    capacityController = TextEditingController();
+    startLatitudeController = TextEditingController();
+    startLongitudeController = TextEditingController();
+    endLatitudeController = TextEditingController();
+    endLongitudeController = TextEditingController();
+    startCityController = TextEditingController();
+    endCityController = TextEditingController();
+    carPlateController = TextEditingController();
+    departureController = TextEditingController();
+    durationController = TextEditingController();
+    arrivalController = TextEditingController();
+    fromFeupController = TextEditingController();
+  });
+
   group('openForm', () {
     testWidgets('openForm builds and shows modal bottom sheet', (WidgetTester tester) async {
+      await tester.pumpWidget(MaterialApp(
+        home: Builder(builder: (context) {
+          return ElevatedButton(
+            onPressed: () {
+              openForm(context);
+            },
+            child: Text('Open Form'),
+          );
+        }),
+      ));
+
+      await tester.tap(find.text('Open Form'));
+      await tester.pumpAndSettle();
+
+      // Verify the presence of the "Offer a Ride" headline
+      expect(find.text('Offer a Ride'), findsOneWidget);
+
+      // Verify the presence of labels and fields for the form
+      expect(find.text('Driver (Username)'), findsOneWidget);
+      expect(find.text('Capacity'), findsOneWidget);
+      expect(find.text('Current Occupation'), findsOneWidget);
+      expect(find.text('Start Coordinates:'), findsOneWidget);
+      expect(find.text('End Coordinates:'), findsOneWidget);
+      expect(find.text('Latitude'), findsNWidgets(2));
+      expect(find.text('Longitude'), findsNWidgets(2));
+      expect(find.text('Start City'), findsOneWidget);
+      expect(find.text('End City'), findsOneWidget);
+      expect(find.text('From FEUP?'), findsOneWidget);
+      expect(find.text('Car Plate'), findsOneWidget);
+      expect(find.text('Departure (YYYY-MM-DD HH:MM:SS)'), findsOneWidget);
+      expect(find.text('Duration'), findsOneWidget);
+      expect(find.text('Arrival (YYYY-MM-DD HH:MM:SS)'), findsOneWidget);
+
+      // Verify the presence of the Submit and Cancel buttons
+      expect(find.text('Submit'), findsOneWidget);
+      expect(find.text('Cancel'), findsOneWidget);
+    });
+
+    testWidgets('entering text into Driver TextField updates controller', (WidgetTester tester) async {
+      await tester.pumpWidget(MaterialApp(home: Builder(builder: (context) {
+        return ElevatedButton(
+          onPressed: () {
+            openForm(context); // Call openForm without passing controllers
+          },
+          child: Text('Open Form'),
+        );
+      })));
+
+      await tester.tap(find.text('Open Form'));
+      await tester.pumpAndSettle();
+
+      // Access the driver controller created by openForm
+      final driverTextField = find.widgetWithText(TextField, 'Driver (Username)').first;
+      await tester.enterText(driverTextField, 'JohnDoe');
+
+      // Access the newly created driver controller directly
+      final TextEditingController driverController = tester.widget<TextField>(driverTextField).controller!;
+
+      expect(driverController.text, 'JohnDoe');
+    });
+
+    /*
+    testWidgets('From FEUP Checkbox Test', (WidgetTester tester) async {
+      // Build your widget
+      await tester.pumpWidget(MaterialApp(
+        home: Scaffold(
+          body: Builder(builder: (BuildContext context) {
+            return ElevatedButton(
+              onPressed: () {
+                openForm(context);
+              },
+              child: Text('Open Form'),
+            );
+          }),
+        ),
+      ));
+
+      // Tap on the button to open the form
+      await tester.tap(find.text('Open Form'));
+      await tester.pumpAndSettle();
+
+      // Find the From FEUP checkbox by its associated text
+      final fromFeupCheckbox = find.byWidgetPredicate((widget) {
+        if (widget is Row) {
+          final Row row = widget;
+          return row.children.any((child) {
+            if (child is Text && child.data == 'From FEUP?') {
+              return true;
+            }
+            return false;
+          });
+        }
+        return false;
+      });
+
+      // Verify that the From FEUP checkbox is initially present
+      expect(fromFeupCheckbox, findsOneWidget);
+
+      // Tap on the From FEUP checkbox to toggle its state
+      await tester.tap(fromFeupCheckbox);
+      await tester.pumpAndSettle();
+
+      // Verify that the From FEUP checkbox is now checked
+      expect(tester.widget<Checkbox>(fromFeupCheckbox).value, true);
+    });
+
+    testWidgets('tapping Submit calls submitForm with correct parameters', (WidgetTester tester) async {
       final mockContext = MockBuildContext();
+
       await tester.pumpWidget(MaterialApp(home: Builder(builder: (context) {
         return ElevatedButton(
           onPressed: () {
@@ -29,41 +158,13 @@ void main() {
       })));
 
       await tester.tap(find.text('Open Form'));
-      await tester.pumpAndSettle(); // Wait for the bottom sheet to be fully displayed
+      await tester.pumpAndSettle();
 
-      expect(find.byType(Text), findsWidgets);
-      expect(find.byType(ElevatedButton), findsNWidgets(3)); // Alem de submit e cancel, o botão inicial é também contado
-    });
-  });
+      final submitButton = find.text('Submit').first;
+      await tester.tap(submitButton);
+      await tester.pumpAndSettle();
 
-  /*
-  group('submitForm', () {
-    test('submitForm submits ride data to Firebase', () async {
-      final mockContext = MockBuildContext();
-      final mockFirebaseAuth = MockFirebaseAuth();
-      final mockUser = MockUser();
-      final mockFirebaseDatabase = MockFirebaseDatabase();
-      final mockRidesRef = MockDatabaseReference();
-
-      when(mockFirebaseAuth.currentUser).thenReturn(mockUser);
-      when(mockUser.email).thenReturn('test@example.com');
-      when(mockFirebaseDatabase.ref()).thenReturn(mockRidesRef);
-
-      final driverController = TextEditingController(text: 'JohnDoe');
-      final capacityController = TextEditingController(text: '4');
-      final startLatitudeController = TextEditingController(text: '40.7128');
-      final startLongitudeController = TextEditingController(text: '-74.0060');
-      final endLatitudeController = TextEditingController(text: '34.0522');
-      final endLongitudeController = TextEditingController(text: '-118.2437');
-      final startCityController = TextEditingController(text: 'New York');
-      final endCityController = TextEditingController(text: 'Los Angeles');
-      final carPlateController = TextEditingController(text: 'ABC123');
-      final departureController = TextEditingController(text: '2024-04-27 08:00:00');
-      final durationController = TextEditingController(text: '5');
-      final arrivalController = TextEditingController(text: '2024-04-27 13:00:00');
-      final fromFeupController = TextEditingController(text: 'true');
-
-      await submitForm(
+      verify(submitForm(
         mockContext,
         driverController,
         capacityController,
@@ -78,13 +179,9 @@ void main() {
         durationController,
         arrivalController,
         fromFeupController,
-      );
-
-      verify(mockRidesRef.child(any)).set(any);
+      ));
     });
+  */
+
   });
-
-   */
 }
-
-
