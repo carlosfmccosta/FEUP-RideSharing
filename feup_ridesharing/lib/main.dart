@@ -1,5 +1,6 @@
 import 'package:feup_ridesharing/firebase_options.dart';
 import 'package:feup_ridesharing/singn_in_screen.dart';
+import 'package:feup_ridesharing/user_info_screen.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_database/firebase_database.dart';
 import 'package:flutter/material.dart';
@@ -13,13 +14,10 @@ import 'offerRide.dart';
 void main() async{
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-  final user = FirebaseAuth.instance.currentUser;
-  runApp(MyApp(user: user));
+  runApp(MyApp());
 }
 
 class MyApp extends StatelessWidget {
-  final User? user;
-  const MyApp({Key? key, required this.user}) :super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +29,7 @@ class MyApp extends StatelessWidget {
           useMaterial3: true,
           colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue),
         ),
-        home: user != null ? MyHomePage() : SignInScreen(),
+        home: SignInScreen(),
       ),
     );
   }
@@ -59,12 +57,25 @@ class MyApp extends StatelessWidget {
 */
 
 class MyHomePage extends StatefulWidget {
+  const MyHomePage({Key? key, required User user})
+      : _user = user,
+        super(key: key);
+
+  final User _user;
+
   @override
   State<MyHomePage> createState() => _MyHomePageState();
 }
 
 class _MyHomePageState extends State<MyHomePage> {
+  late User _user;
 
+  @override
+  void initState() {
+    _user = widget._user;
+
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -72,7 +83,7 @@ class _MyHomePageState extends State<MyHomePage> {
       backgroundColor: Color(0xFF555481),
       body: Column(
         children: [
-          CustomAppBarTop(), // Custom app bar goes here
+          CustomAppBarTop(user: _user,), // Custom app bar goes here
           Expanded(
             child: ReadRides(), // Main content goes here
           ),
@@ -116,13 +127,17 @@ class CustomAppBarBottom extends StatelessWidget{
 }
 */
 
-class MyAppState extends ChangeNotifier {
-
-}
+class MyAppState extends ChangeNotifier {}
 
 
 
 class CustomAppBarTop extends StatelessWidget {
+  const CustomAppBarTop({Key? key, required User user})
+      : _user = user,
+        super(key: key);
+
+  final User _user;
+
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -142,7 +157,7 @@ class CustomAppBarTop extends StatelessWidget {
         children: [
           // Left side of the app bar (profile pic)
           IconButton(onPressed: (){
-            Navigator.push(context, MaterialPageRoute(builder: (context) => ProfilePage()));
+            Navigator.push(context, MaterialPageRoute(builder: (context) => UserInfoScreen(user: _user)));
           }, icon: Icon(Icons.account_circle, size: 40.0,), color: Colors.white),
           // Right side of the app bar (other elements)
         ],

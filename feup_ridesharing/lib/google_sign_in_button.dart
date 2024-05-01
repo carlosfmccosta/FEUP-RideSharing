@@ -1,5 +1,6 @@
 import 'package:feup_ridesharing/authentication.dart';
 import 'package:feup_ridesharing/main.dart';
+import 'package:feup_ridesharing/singn_in_screen.dart';
 import 'package:feup_ridesharing/user_info_screen.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
@@ -46,7 +47,7 @@ class _GoogleSignInButtonState extends State<GoogleSignInButton> {
           if (user != null) {
             Navigator.of(context).pushReplacement(
               MaterialPageRoute(
-                builder: (context) => MyHomePage(),
+                builder: (context) => MyHomePage(user: user),
               ),
             );
           }
