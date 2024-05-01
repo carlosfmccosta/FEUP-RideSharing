@@ -189,7 +189,7 @@ class ProfilePage extends StatelessWidget {
     // Your profile page UI goes here
     return Scaffold(
       backgroundColor: Color(0xFF555481),
-      appBar: AppBar(title: Text('Profile', style: TextStyle(color: Colors.white),), centerTitle: true,backgroundColor: Color(0xFF555481), leading: IconButton(icon: Icon(Icons.arrow_back_ios_sharp), color: Colors.white, onPressed: (){Navigator.pop(context);},),),
+      appBar: AppBar(title: Text('Profile', style: TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.bold),), centerTitle: true,backgroundColor: Color(0xFF555481), leading: IconButton(icon: Icon(Icons.arrow_back_ios_sharp), color: Colors.white, onPressed: (){Navigator.pop(context);},),),
       bottomNavigationBar: NewBottomBar(),
     );
   }
