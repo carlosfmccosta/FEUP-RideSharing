@@ -233,7 +233,14 @@ class ProfilePage extends StatelessWidget {
                 style: TextStyle(color: Colors.white),
               ),
             ),
-        SizedBox(height: 50),
+            ListTile(
+              leading: Icon(Icons.car_crash, color: Colors.white),
+              title: Text(
+                'Number of Rides Here',
+                style: TextStyle(color: Colors.white),
+              ),
+            ),
+        SizedBox(height: 40),
         ElevatedButton(
           onPressed: () {
             //codigo para editar profile
