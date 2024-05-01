@@ -136,7 +136,7 @@ class CustomAppBarTop extends StatelessWidget {
           ],
         ),
       ),
-      padding: EdgeInsets.fromLTRB(16.0, 20.0, 16.0, 10.0), // Adjust the padding here
+      padding: EdgeInsets.fromLTRB(16.0, 20.0, 16.0, 10.0),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
@@ -162,11 +162,11 @@ class NewBottomBar extends StatelessWidget{
           end: Alignment.bottomRight,
           colors: [
             Colors.grey.withOpacity(0.6),
-            Colors.grey.withOpacity(0.7) // Light purple with opacity// Solid light purple
+            Colors.grey.withOpacity(0.7)
           ],
         ),
       ),
-      padding: EdgeInsets.fromLTRB(16.0, 20.0, 16.0, 10.0), // Adjust the padding here
+      padding: EdgeInsets.fromLTRB(16.0, 20.0, 16.0, 10.0),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
@@ -198,7 +198,7 @@ class ProfilePage extends StatelessWidget {
           children: [
             CircleAvatar(
               radius: 50,
-              backgroundImage: AssetImage(''), // Aqui a imagem dde utilizador
+              backgroundImage: AssetImage(''), // Aqui a imagem de utilizador
             ),
             SizedBox(height: 20),
             Text(
@@ -258,7 +258,6 @@ class ProfilePage extends StatelessWidget {
 class MessagePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    // Your profile page UI goes here
     return Scaffold(
       backgroundColor: Color(0xFF555481),
       appBar: AppBar(title: Text('Chat', style: TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.bold),), centerTitle: true,backgroundColor: Color(0xFF555481), leading: IconButton(icon: Icon(Icons.arrow_back_ios_sharp), color: Colors.white, onPressed: (){Navigator.pop(context);},),),
@@ -269,7 +268,6 @@ class MessagePage extends StatelessWidget {
             Expanded(
               child: ListView(
                 children: [
-                  // Example message bubbles
                   MessageBubble(
                     message: 'Hello!',
                     isMe: false,
@@ -286,11 +284,9 @@ class MessagePage extends StatelessWidget {
                     message: 'I\'m fine, thanks!',
                     isMe: true,
                   ),
-                  // Add more message bubbles as needed
                 ],
               ),
             ),
-            // Input field for sending messages
             MessageInputField(),
           ],
         ),
