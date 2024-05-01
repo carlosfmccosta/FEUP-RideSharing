@@ -191,6 +191,58 @@ class ProfilePage extends StatelessWidget {
       backgroundColor: Color(0xFF555481),
       appBar: AppBar(title: Text('Profile', style: TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.bold),), centerTitle: true,backgroundColor: Color(0xFF555481), leading: IconButton(icon: Icon(Icons.arrow_back_ios_sharp), color: Colors.white, onPressed: (){Navigator.pop(context);},),),
       bottomNavigationBar: NewBottomBar(),
+      body: Padding(
+        padding: EdgeInsets.all(20.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            CircleAvatar(
+              radius: 50,
+              backgroundImage: AssetImage(''), // Aqui a imagem dde utilizador
+            ),
+            SizedBox(height: 20),
+            Text(
+              'Username Here',
+              style: TextStyle(
+                color: Colors.white,
+                fontSize: 20,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            SizedBox(height: 10),
+            Text(
+              'Small Description Here',
+              style: TextStyle(
+                color: Colors.white,
+                fontSize: 16,
+              ),
+            ),
+            SizedBox(height: 20),
+            Divider(color: Colors.white),
+            ListTile(
+              leading: Icon(Icons.email, color: Colors.white),
+              title: Text(
+                'Email Here',
+                style: TextStyle(color: Colors.white),
+              ),
+            ),
+            ListTile(
+              leading: Icon(Icons.phone, color: Colors.white),
+              title: Text(
+                'Phone Number Here',
+                style: TextStyle(color: Colors.white),
+              ),
+            ),
+        SizedBox(height: 50),
+        ElevatedButton(
+          onPressed: () {
+            //codigo para editar profile
+          },
+          style: ElevatedButton.styleFrom(backgroundColor: Color(0xFF35345D), foregroundColor: Colors.white),
+          child: Text('Edit Profile'),)
+          ],
+        ),
+      ),
     );
   }
 }
