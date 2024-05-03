@@ -139,7 +139,7 @@ class CustomAppBarTop extends StatelessWidget {
           // Left side of the app bar (profile pic)
           IconButton(onPressed: (){
             Navigator.push(context, MaterialPageRoute(builder: (context) => UserInfoScreen(user: _user)));
-          }, icon: Icon(Icons.account_circle, size: 40.0,), color: Colors.white),
+          }, icon: Icon(/*Icons.account_circle*/ _user.photoURL as IconData?, size: 40.0,), color: Colors.white),
           // Right side of the app bar (other elements)
         ],
       ),
@@ -182,7 +182,6 @@ class NewBottomBar extends StatelessWidget{
 class ProfilePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    // Your profile page UI goes here
     return Scaffold(
       backgroundColor: Color(0xFF555481),
       appBar: AppBar(title: Text('Profile', style: TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.bold),), centerTitle: true,backgroundColor: Color(0xFF555481), leading: IconButton(icon: Icon(Icons.arrow_back_ios_sharp), color: Colors.white, onPressed: (){Navigator.pop(context);},),),

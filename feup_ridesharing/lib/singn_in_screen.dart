@@ -39,14 +39,14 @@ class _SignInScreenState extends State<SignInScreen> {
                     ),
                     SizedBox(height: 20),
                     Text(
-                      'FlutterFire',
+                      'FEUP',
                       style: TextStyle(
                         color: CustomColors.firebaseYellow,
                         fontSize: 40,
                       ),
                     ),
                     Text(
-                      'Authentication',
+                      'RideSharing',
                       style: TextStyle(
                         color: CustomColors.firebaseOrange,
                         fontSize: 40,
