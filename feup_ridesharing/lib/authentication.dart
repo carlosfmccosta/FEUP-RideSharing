@@ -1,3 +1,4 @@
+import 'package:feup_ridesharing/main.dart';
 import 'package:feup_ridesharing/user_info_screen.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -30,7 +31,7 @@ class Authentication {
     if (user != null) {
       Navigator.of(context).pushReplacement(
         MaterialPageRoute(
-          builder: (context) => UserInfoScreen(
+          builder: (context) => MyHomePage(
             user: user,
           ),
         ),

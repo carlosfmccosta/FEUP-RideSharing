@@ -1,3 +1,4 @@
+import 'package:feup_ridesharing/main.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
@@ -50,22 +51,17 @@ class _UserInfoScreenState extends State<UserInfoScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: CustomColors.firebaseNavy,
-      appBar: AppBar(
-        elevation: 0,
-        backgroundColor: CustomColors.firebaseNavy,
-        title: AppBarTitle(),
+      backgroundColor: Color(0xFF555481),
+      appBar: AppBar(title: Text('Profile',
+        style: TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.bold),), centerTitle: true,backgroundColor: Color(0xFF555481), leading: IconButton(icon: Icon(Icons.arrow_back_ios_sharp), color: Colors.white, onPressed: (){Navigator.pop(context);},),
       ),
+      bottomNavigationBar: NewBottomBar(),
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.only(
-            left: 16.0,
-            right: 16.0,
-            bottom: 20.0,
-          ),
+          padding: EdgeInsets.all(20.0),
           child: SingleChildScrollView(
             child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 Row(),
                 _user.photoURL != null
@@ -86,45 +82,61 @@ class _UserInfoScreenState extends State<UserInfoScreen> {
                       child: Icon(
                         Icons.person,
                         size: 60,
-                        color: CustomColors.firebaseGrey,
+                        color: Colors.white,
                       ),
                     ),
                   ),
                 ),
-                SizedBox(height: 16.0),
-                Text(
-                  'Hello',
-                  style: TextStyle(
-                    color: CustomColors.firebaseGrey,
-                    fontSize: 26,
-                  ),
-                ),
-                SizedBox(height: 8.0),
+                SizedBox(height: 20.0),
                 Text(
                   _user.displayName!,
                   style: TextStyle(
-                    color: CustomColors.firebaseYellow,
+                    color: Colors.white,
                     fontSize: 26,
                   ),
                 ),
-                SizedBox(height: 8.0),
+                SizedBox(height: 10),
                 Text(
-                  '( ${_user.email!} )',
+                  '😜',
                   style: TextStyle(
-                    color: CustomColors.firebaseOrange,
-                    fontSize: 20,
-                    letterSpacing: 0.5,
+                    color: Colors.white,
+                    fontSize: 16,
                   ),
                 ),
-                SizedBox(height: 24.0),
+                SizedBox(height: 20),
+                Divider(color: Colors.white),
+                SizedBox(height: 8.0),
+                ListTile(
+                    leading: Icon(Icons.email, color: Colors.white),
+                    title: Text(
+                      '${_user.email!}',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 20,
+                        letterSpacing: 0.5,
+                      ),
+                    ),
+                ),
+                ListTile(
+                    leading: Icon(Icons.phone, color: Colors.white),
+                    title: Text(
+                      '${_user.phoneNumber!}',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 20,
+                        letterSpacing: 0.5,
+                      ),
+                    ),
+                ),
+                SizedBox(height: 100),
                 Text(
-                  'You are now signed in using your Google account. To sign out of your account click the "Sign Out" button below.',
+                  'To sign out of your account click the "Sign Out" button below.',
                   style: TextStyle(
-                      color: CustomColors.firebaseGrey.withOpacity(0.8),
+                      color: Colors.white,
                       fontSize: 14,
                       letterSpacing: 0.2),
                 ),
-                SizedBox(height: 16.0),
+                SizedBox(height: 20),
                 _isSigningOut
                     ? CircularProgressIndicator(
                   valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
@@ -132,7 +144,7 @@ class _UserInfoScreenState extends State<UserInfoScreen> {
                     : ElevatedButton(
                   style: ButtonStyle(
                     backgroundColor: MaterialStateProperty.all(
-                      Colors.redAccent,
+                      Colors.white,
                     ),
                     shape: MaterialStateProperty.all(
                       RoundedRectangleBorder(
@@ -158,7 +170,7 @@ class _UserInfoScreenState extends State<UserInfoScreen> {
                       style: TextStyle(
                         fontSize: 20,
                         fontWeight: FontWeight.bold,
-                        color: Colors.white,
+                        color: Colors.black,
                         letterSpacing: 2,
                       ),
                     ),
