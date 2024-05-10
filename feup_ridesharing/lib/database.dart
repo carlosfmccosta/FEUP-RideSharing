@@ -8,6 +8,8 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_map_tile_caching/flutter_map_tile_caching.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'dart:convert';
+import 'package:http/http.dart' as http;
 
 
 class ReadRides extends StatefulWidget {
@@ -145,106 +147,136 @@ class RideDetailsPage extends StatelessWidget {
   RideDetailsPage({Key? key, required this.ride,required this.userEmail}) : super(key: key);
 
 
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Color(0xFF555481),
-      appBar: AppBar(
-        backgroundColor: Color(0xFF555481),
-        title: Text(_displayText, style: TextStyle(color: Colors.white)),
-        actions: [
-          Padding(
-            padding: const EdgeInsets.only(right: 16.0),
-          ),
-        ],
-      ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // Driver Information
-            Text(
-              'Driver: ${ride['driver'].toString().toUpperCase()}',
-              style: TextStyle(fontSize: 18.0, color: Colors.white),
-            ),
-            SizedBox(height: 8.0),
-            Text('Car Plate: ${ride['car_plate']}',
-              style: TextStyle(color: Colors.white),),
-            SizedBox(height: 16.0),
-
-            // Ride Information
-            Text(
-              'Departure Time: ${ride['departure']}',
-              style: TextStyle(fontSize: 16.0, color: Colors.white),
-            ),
-            SizedBox(height: 8.0),
-            Text('Arrival Time: Not implemented yet',
-            style: TextStyle(color: Colors.white),),  // Get arrival time from maps in the future
-            SizedBox(height: 8.0),
-            Text('Duration: Not implemented yet',
-            style: TextStyle(color: Colors.white),),  //Get duration from maps
-            SizedBox(height: 8.0),
-            Text('Capacity: ${ride['capacity']}, Current: ${ride['occupation']}',
-            style: TextStyle(color: Colors.white),),
-            SizedBox(height: 16.0),
-
-            // Route Information
-            Text(
-              'Origin: ${ride['start_city']}',
-              style: TextStyle(fontSize: 16.0, color: Colors.white),
-            ),
-            SizedBox(height: 8.0),
-            Text('Destination: ${ride['end_city']}',
-            style: TextStyle(color: Colors.white),),
-            SizedBox(height: 16.0),
-
-            // Buttons
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              children: [
-                ElevatedButton(
-                  onPressed: () {
-                    String mapUrl = 'https://www.openstreetmap.org/directions?engine=osrm_car&route=${ride['start_latitude']},${ride['start_longitude']};${ride['end_latitude']},${ride['end_longitude']}';
-                    Uri uri = Uri.parse(mapUrl);
-                    launchUrl(uri);
-                  },
-                  child: Text('Open in Maps'),
-                ),
-                ElevatedButton(
-                  onPressed: () {
-                    if(userEmail != ride['userEmail']){
-                      if(ride['occupation'] == ride['capacity']){
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(content: Text('This ride is already full.', style: TextStyle(color: Colors.red),)
-                          )
-                        );
-                      }
-                      else{
-                        //Send notification to driver + update database
-                      }
-                    }
-                    else{
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(
-                          content: Text('Can not join your own ride.', style: TextStyle(color: Colors.red),),
-                        )
-                      );
-                    }
-                  },
-                  child: Text(
-                    ride['occupation'] == ride['capacity'] ? 'Ride Full' : 'Join Ride',
+    return FutureBuilder<Map<String, dynamic>>(
+        future: getRoute(ride['start_latitude'], ride['start_longitude'], ride['end_latitude'] , ride['end_longitude']),
+        builder: (context, AsyncSnapshot<Map<String, dynamic>> snapshot) {
+          if (snapshot.connectionState == ConnectionState.waiting){
+            return Scaffold(
+              backgroundColor: Color(0xFF555481),
+              appBar: AppBar(
+                backgroundColor: Color(0xFF555481),
+                title: Text(_displayText, style: TextStyle(color: Colors.white)),
+              ),
+              body: Center(
+                child: CircularProgressIndicator(),
+              ),
+            );
+          } else{
+            final duration = snapshot.data!['routes'][0]['duration'];
+            final durationMinutes = (duration/60).toInt();
+            final durationHours = (durationMinutes/60).toInt();
+            final remainingMinutes = durationMinutes - durationHours*60;
+            return Scaffold(
+              backgroundColor: Color(0xFF555481),
+              appBar: AppBar(
+                backgroundColor: Color(0xFF555481),
+                title: Text(_displayText, style: TextStyle(color: Colors.white)),
+                actions: [
+                  Padding(
+                    padding: const EdgeInsets.only(right: 16.0),
                   ),
+                ],
+              ),
+              body: SingleChildScrollView(
+                padding: const EdgeInsets.all(16.0),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // Driver Information
+                    Text(
+                      'Driver: ${ride['driver'].toString().toUpperCase()}',
+                      style: TextStyle(fontSize: 18.0, color: Colors.white),
+                    ),
+                    SizedBox(height: 8.0),
+                    Text('Car Plate: ${ride['car_plate']}',
+                      style: TextStyle(color: Colors.white),),
+                    SizedBox(height: 16.0),
+
+                    // Ride Information
+                    Text(
+                      'Departure Time: ${ride['departure']}',
+                      style: TextStyle(fontSize: 16.0, color: Colors.white),
+                    ),
+                    SizedBox(height: 8.0),
+                    Text('Arrival Time: Not implemented yet',
+                      style: TextStyle(color: Colors.white),),  // Get arrival time from maps in the future
+                    SizedBox(height: 8.0),
+                    Text(durationHours > 1 ? 'Duration: $durationHours h $remainingMinutes min' : 'Duration: $durationMinutes min',
+                      style: TextStyle(color: Colors.white),),  //Get duration from maps
+                    SizedBox(height: 8.0),
+                    Text('Capacity: ${ride['capacity']}, Current: ${ride['occupation']}',
+                      style: TextStyle(color: Colors.white),),
+                    SizedBox(height: 16.0),
+
+                    // Route Information
+                    Text(
+                      'Origin: ${ride['start_city']}',
+                      style: TextStyle(fontSize: 16.0, color: Colors.white),
+                    ),
+                    SizedBox(height: 8.0),
+                    Text('Destination: ${ride['end_city']}',
+                      style: TextStyle(color: Colors.white),),
+                    SizedBox(height: 16.0),
+
+                    // Buttons
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      children: [
+                        ElevatedButton(
+                          onPressed: () {
+                            String mapUrl = 'https://www.openstreetmap.org/directions?engine=osrm_car&route=${ride['start_latitude']},${ride['start_longitude']};${ride['end_latitude']},${ride['end_longitude']}';
+                            Uri uri = Uri.parse(mapUrl);
+                            launchUrl(uri);
+                          },
+                          child: Text('Open in Maps'),
+                        ),
+                        ElevatedButton(
+                          onPressed: () {
+                            if(userEmail != ride['userEmail']){
+                              if(ride['occupation'] == ride['capacity']){
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                    SnackBar(content: Text('This ride is already full.', style: TextStyle(color: Colors.red),)
+                                    )
+                                );
+                              }
+                              else{
+                                //Send notification to driver + update database
+                              }
+                            }
+                            else{
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(
+                                    content: Text('Can not join your own ride.', style: TextStyle(color: Colors.red),),
+                                  )
+                              );
+                            }
+                          },
+                          child: Text(
+                            ride['occupation'] == ride['capacity'] ? 'Ride Full' : 'Join Ride',
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
                 ),
-              ],
-            ),
-          ],
-        ),
-      ),
-    );
+              ),
+            );
+          }
+        });
   }
 
-
+  Future<Map<String, dynamic>> getRoute(String startLat, String startLon, String endLat, String endLon) async {
+    final apiUrl = 'http://router.project-osrm.org/route/v1/driving/$startLon,$startLat;$endLon,$endLat?overview=full&steps=true';
+    final response = await http.get(Uri.parse(apiUrl));
+    if(response.statusCode == 200){
+      return jsonDecode(response.body);
+    } else{
+      throw Exception('Failed to fetch route');
+    }
+  }
 
   //This requires the database to be adding users
   /*
