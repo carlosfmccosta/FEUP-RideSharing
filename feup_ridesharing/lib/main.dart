@@ -6,6 +6,9 @@ import 'package:firebase_database/firebase_database.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter_map/flutter_map.dart';
+import 'package:flutter_map_tile_caching/flutter_map_tile_caching.dart';
 import 'database.dart';
 import 'offerRide.dart';
 
@@ -14,6 +17,7 @@ import 'offerRide.dart';
 void main() async{
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  FirebaseMessaging.instance.requestPermission();
   runApp(MyApp());
 }
 
@@ -60,6 +64,11 @@ class _MyHomePageState extends State<MyHomePage> {
 
   @override
   Widget build(BuildContext context) {
+    FirebaseMessaging.onMessage.listen((RemoteMessage message){
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('${message.notification?.title}'),
+      ));
+    });
+
     return Scaffold(
       backgroundColor: Color(0xFF555481),
       body: Column(
@@ -139,7 +148,7 @@ class CustomAppBarTop extends StatelessWidget {
           // Left side of the app bar (profile pic)
           IconButton(onPressed: (){
             Navigator.push(context, MaterialPageRoute(builder: (context) => UserInfoScreen(user: _user)));
-          }, icon: Icon(/*Icons.account_circle*/ _user.photoURL as IconData?, size: 40.0,), color: Colors.white),
+          }, icon: Icon(Icons.account_circle /*_user.photoURL as IconData?*/, size: 40.0,), color: Colors.white),
           // Right side of the app bar (other elements)
         ],
       ),
@@ -182,6 +191,11 @@ class NewBottomBar extends StatelessWidget{
 class ProfilePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
+    FirebaseMessaging.onMessage.listen((RemoteMessage message){
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('${message.notification?.title}'),
+      ));
+    });
+
     return Scaffold(
       backgroundColor: Color(0xFF555481),
       appBar: AppBar(title: Text('Profile', style: TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.bold),), centerTitle: true,backgroundColor: Color(0xFF555481), leading: IconButton(icon: Icon(Icons.arrow_back_ios_sharp), color: Colors.white, onPressed: (){Navigator.pop(context);},),),

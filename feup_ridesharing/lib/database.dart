@@ -5,6 +5,9 @@ import 'package:provider/provider.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_database/firebase_database.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter_map/flutter_map.dart';
+import 'package:flutter_map_tile_caching/flutter_map_tile_caching.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 
 class ReadRides extends StatefulWidget {
@@ -48,6 +51,10 @@ class _ReadRides extends State<ReadRides> with ChangeNotifier{
           final car_plate = ride['car_plate'] as String;
           final fromFeup = ride['fromFeup'] as bool;
           final userEmail = ride['userEmail'] as String;
+          final start_latitude = ride['start_latitude'].toString() as String;
+          final start_longitude = ride['start_longitude'].toString() as String;
+          final end_latitude = ride['end_latitude'].toString() as String;
+          final end_longitude = ride['end_longitude'].toString() as String;
           print(driver);
           final rideMap = {
             'driver':driver,
@@ -59,7 +66,11 @@ class _ReadRides extends State<ReadRides> with ChangeNotifier{
             'end_city': end_city,
             'car_plate': car_plate,
             'fromFeup': fromFeup,
-            'userEmail' : userEmail
+            'userEmail' : userEmail,
+            'start_latitude':start_latitude,
+            'end_latitude':end_latitude,
+            'start_longitude':start_longitude,
+            'end_longitude':end_longitude
           };
           allRides.add(rideMap);
         }
@@ -194,14 +205,24 @@ class RideDetailsPage extends StatelessWidget {
               children: [
                 ElevatedButton(
                   onPressed: () {
-                    // Open map functionality
+                    String mapUrl = 'https://www.openstreetmap.org/directions?engine=osrm_car&route=${ride['start_latitude']},${ride['start_longitude']};${ride['end_latitude']},${ride['end_longitude']}';
+                    Uri uri = Uri.parse(mapUrl);
+                    launchUrl(uri);
                   },
                   child: Text('Open in Maps'),
                 ),
                 ElevatedButton(
                   onPressed: () {
                     if(userEmail != ride['userEmail']){
-                      // Join Ride functionality
+                      if(ride['occupation'] == ride['capacity']){
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(content: Text('This ride is already full.', style: TextStyle(color: Colors.red),)
+                          )
+                        );
+                      }
+                      else{
+                        //Send notification to driver + update database
+                      }
                     }
                     else{
                       ScaffoldMessenger.of(context).showSnackBar(
@@ -222,4 +243,15 @@ class RideDetailsPage extends StatelessWidget {
       ),
     );
   }
+
+
+
+  //This requires the database to be adding users
+  /*
+  Future<String> getUserFCMToken(String userEmail) async {
+    DatabaseReference userRef = FirebaseDatabase.instance.reference().child('users').child(userEmail);
+    DataSnapshot snapshot = await userRef.child('fcmToken').once();
+    return snapshot.value.toString();
+  }
+   */
 }
