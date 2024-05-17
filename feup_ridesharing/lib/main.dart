@@ -64,7 +64,7 @@ class _MyHomePageState extends State<MyHomePage> {
       backgroundColor: Color(0xFF555481),
       body: Column(
         children: [
-          CustomAppBarTop(user: _user,), // Custom app bar goes here
+          CustomAppBarTop(user: _user), // Custom app bar goes here
           Expanded(
             child: ReadRides(database), // Main content goes here
           ),
@@ -137,9 +137,37 @@ class CustomAppBarTop extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           // Left side of the app bar (profile pic)
-          IconButton(onPressed: (){
-            Navigator.push(context, MaterialPageRoute(builder: (context) => UserInfoScreen(user: _user)));
-          }, icon: Icon(/*Icons.account_circle*/ _user.photoURL as IconData?, size: 40.0,), color: Colors.white),
+          IconButton(
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => UserInfoScreen(user: _user),
+                ),
+              );
+            },
+            icon: _user.photoURL != null
+                ? ClipOval(
+              child: Image.network(
+                _user.photoURL!,
+                width: 40.0,
+                height: 40.0,
+                fit: BoxFit.cover,
+                errorBuilder: (context, error, stackTrace) {
+                  return Icon(
+                    Icons.account_circle,
+                    size: 40.0,
+                    color: Colors.white,
+                  );
+                },
+              ),
+            )
+                : Icon(
+              Icons.account_circle,
+              size: 40.0,
+              color: Colors.white,
+            ),
+          ),
           // Right side of the app bar (other elements)
         ],
       ),
