@@ -138,9 +138,30 @@ void openForm(BuildContext context) {
                   ),
                   SizedBox(height: 10),
                   // Form fields for departure, duration, and arrival
-                  TextField(
+                  TextFormField(
                     controller: departureController,
-                    decoration: InputDecoration(labelText: 'Departure (YYYY-MM-DD HH:MM:SS)'),
+                    readOnly: true,
+                    decoration: InputDecoration(labelText: 'Departure'),
+                    onTap: () async {
+                      DateTime? picked = await showDatePicker(
+                        context: context,
+                        initialDate: DateTime.now(),
+                        firstDate: DateTime.now(),
+                        lastDate: DateTime(2100),
+                      );
+                      if (picked != null) {
+                        TimeOfDay? timePicked = await showTimePicker(
+                          context: context,
+                          initialTime: TimeOfDay.fromDateTime(DateTime.now()),
+                        );
+                        if (timePicked != null) {
+                          setState(() {
+                            departureController.text =
+                            '${picked.year}-${picked.month.toString().padLeft(2, '0')}-${picked.day.toString().padLeft(2, '0')} ${timePicked.hour.toString().padLeft(2, '0')}:${timePicked.minute.toString().padLeft(2, '0')}:00';
+                          });
+                        }
+                      }
+                    },
                   ),
                   SizedBox(height: 10),
                   TextField(
@@ -149,9 +170,30 @@ void openForm(BuildContext context) {
                     keyboardType: TextInputType.number,
                   ),
                   SizedBox(height: 10),
-                  TextField(
+                  TextFormField(
                     controller: arrivalController,
-                    decoration: InputDecoration(labelText: 'Arrival (YYYY-MM-DD HH:MM:SS)'),
+                    readOnly: true,
+                    decoration: InputDecoration(labelText: 'Arrival'),
+                    onTap: () async {
+                      DateTime? picked = await showDatePicker(
+                        context: context,
+                        initialDate: DateTime.now(),
+                        firstDate: DateTime.now(),
+                        lastDate: DateTime(2100),
+                      );
+                      if (picked != null) {
+                        TimeOfDay? timePicked = await showTimePicker(
+                          context: context,
+                          initialTime: TimeOfDay.fromDateTime(DateTime.now()),
+                        );
+                        if (timePicked != null) {
+                          setState(() {
+                            arrivalController.text =
+                            '${picked.year}-${picked.month.toString().padLeft(2, '0')}-${picked.day.toString().padLeft(2, '0')} ${timePicked.hour.toString().padLeft(2, '0')}:${timePicked.minute.toString().padLeft(2, '0')}:00';
+                          });
+                        }
+                      }
+                    },
                   ),
                   SizedBox(height: 20),
                   ElevatedButton(
