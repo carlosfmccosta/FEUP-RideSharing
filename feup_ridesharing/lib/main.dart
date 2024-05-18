@@ -64,7 +64,7 @@ class _MyHomePageState extends State<MyHomePage> {
       backgroundColor: Color(0xFF555481),
       body: Column(
         children: [
-          CustomAppBarTop(user: _user), // Custom app bar goes here
+          CustomAppBarTop(user: _user,), // Custom app bar goes here
           Expanded(
             child: ReadRides(database), // Main content goes here
           ),
@@ -142,7 +142,7 @@ class CustomAppBarTop extends StatelessWidget {
               Navigator.push(
                 context,
                 MaterialPageRoute(
-                  builder: (context) => UserInfoScreen(user: _user),
+                  builder: (context) => UserInfoScreen(user: _user,),
                 ),
               );
             },
