@@ -13,7 +13,7 @@ class _SignInScreenState extends State<SignInScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: CustomColors.firebaseNavy,
+      backgroundColor: Color(0xFF555481),
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.only(
@@ -41,14 +41,14 @@ class _SignInScreenState extends State<SignInScreen> {
                     Text(
                       'FEUP',
                       style: TextStyle(
-                        color: CustomColors.firebaseYellow,
+                        color: Color(0xFFFFFFFF),
                         fontSize: 40,
                       ),
                     ),
                     Text(
                       'RideSharing',
                       style: TextStyle(
-                        color: CustomColors.firebaseOrange,
+                        color: Color(0xFFFFFFFF),
                         fontSize: 40,
                       ),
                     ),

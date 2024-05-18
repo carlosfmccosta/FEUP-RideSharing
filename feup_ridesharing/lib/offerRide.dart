@@ -251,10 +251,8 @@ void submitForm(
     TextEditingController durationController,
     TextEditingController arrivalController,
     TextEditingController fromFeupController,
-    ) {
-
+    ) async {
   User? currentUser = FirebaseAuth.instance.currentUser;
-
   String? email = currentUser?.email;
 
   String driver = driverController.text;
@@ -271,14 +269,16 @@ void submitForm(
   String arrival = arrivalController.text;
   bool fromFeup = fromFeupController.text.isNotEmpty ? fromFeupController.text.toLowerCase() == 'true' : false;
 
-  int rideId = DateTime.now().millisecondsSinceEpoch;
+  // Generate a unique ride ID
+  String rideId = FirebaseDatabase.instance.ref().child('rides').push().key ?? '';
 
-  // Create a reference to the Firebase database
-  DatabaseReference ridesRef = FirebaseDatabase.instance.ref().child('rides');
+  // Create a reference to the Firebase database for rides
+  DatabaseReference ridesRef = FirebaseDatabase.instance.ref().child('rides').child(rideId);
   List<String> passengers = [];
 
   // Create a data structure representing the ride information
   Map<String, dynamic> rideData = {
+    'rideId': rideId,
     'driver': driver,
     'capacity': capacity,
     'current_ocupation': passengers.length,
@@ -298,7 +298,7 @@ void submitForm(
   };
 
   // Push the ride data to the Firebase database
-  ridesRef.child(rideId.toString()).set(rideData).then((_) {
+  ridesRef.set(rideData).then((_) {
     // Data added successfully
     print('Ride data added to the database');
     Navigator.pop(context); // Close the form
