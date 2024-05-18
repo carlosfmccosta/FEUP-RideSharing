@@ -8,8 +8,8 @@ import 'package:firebase_auth/firebase_auth.dart';
 
 
 class ReadRides extends StatefulWidget {
-  final FirebaseDatabase database;
-  ReadRides(this.database);
+  final DatabaseReference databaseReference;
+  ReadRides(this.databaseReference); // Update the constructor
 
   get allRides => _ReadRides().allRides;
 
@@ -17,23 +17,21 @@ class ReadRides extends StatefulWidget {
   _ReadRides createState() => _ReadRides();
 }
 
-class _ReadRides extends State<ReadRides> with ChangeNotifier{
+class _ReadRides extends State<ReadRides> with ChangeNotifier {
   final _displayText = 'All Rides: ';
-  //final _database = FirebaseDatabase.instance.ref();
   List<Map<String, dynamic>> allRides = [];
 
   @override
   void initState() {
     super.initState();
-    _activateListeners(widget.database.ref());
+    _activateListeners(widget.databaseReference);
   }
 
   void _activateListeners(DatabaseReference databaseRef) {
     databaseRef.child("rides").onValue.listen((event) {
-      if(event.snapshot.value == null){
+      if (event.snapshot.value == null) {
         print("snapshot event null!!");
-      }
-      if(event.snapshot.value != null) {
+      } else {
         print("snapshot event not null");
         final rides = event.snapshot.value as Map<dynamic, dynamic>;
         allRides.clear();
@@ -48,22 +46,25 @@ class _ReadRides extends State<ReadRides> with ChangeNotifier{
           final car_plate = ride['car_plate'] as String;
           final fromFeup = ride['fromFeup'] as bool;
           final userEmail = ride['userEmail'] as String;
+          final rideId = ride['rideId'].toString(); // Ensure rideId is a string
+
           print(driver);
           final rideMap = {
-            'driver':driver,
-            'capacity':capacity,
-            'occupation':occupation,
-            'departure':departure,
-            'arrival':arrival,
+            'driver': driver,
+            'capacity': capacity,
+            'occupation': occupation,
+            'departure': departure,
+            'arrival': arrival,
             'start_city': start_city,
             'end_city': end_city,
             'car_plate': car_plate,
             'fromFeup': fromFeup,
-            'userEmail' : userEmail
+            'userEmail': userEmail,
+            'rideId': rideId,
           };
           allRides.add(rideMap);
         }
-      } else {}
+      }
       setState(() {
         build(context);
       });
@@ -77,15 +78,23 @@ class _ReadRides extends State<ReadRides> with ChangeNotifier{
       backgroundColor: Color(0xFF555481),
       appBar: AppBar(
         backgroundColor: Color(0xFF555481),
-        title: Text(_displayText, style: TextStyle(color: Colors.white),),
-        actions: [Padding(
-          padding: const EdgeInsets.only(right: 16.0),
-            child: IconButton(onPressed: (){/*aqui vai o que queremos fazer quando pressioando*/}, icon: Icon(Icons.filter_list, size: 32, color: Colors.white,)))],
+        title: Text(_displayText, style: TextStyle(color: Colors.white)),
+        actions: [
+          Padding(
+            padding: const EdgeInsets.only(right: 16.0),
+            child: IconButton(
+              onPressed: () {
+                /*aqui vai o que queremos fazer quando pressioando*/
+              },
+              icon: Icon(Icons.filter_list, size: 32, color: Colors.white),
+            ),
+          )
+        ],
       ),
       body: allRides.isNotEmpty
-        ? ListView.builder(
+          ? ListView.builder(
         itemCount: allRides.length,
-        itemBuilder: (context,index) {
+        itemBuilder: (context, index) {
           final ride = allRides[index];
           return Card(
             elevation: 0,
@@ -99,27 +108,39 @@ class _ReadRides extends State<ReadRides> with ChangeNotifier{
                   colors: [
                     Color(0xFF35345D),
                     Color(0xFF35345D),
-                  ]
-                )
+                  ],
+                ),
               ),
               child: ListTile(
-                title: Text(ride['driver'].toString().toUpperCase(), style: TextStyle(color: Colors.white),),
+                title: Text(
+                  ride['driver'].toString().toUpperCase(),
+                  style: TextStyle(color: Colors.white),
+                ),
                 subtitle: Text(
-                    'Capacity: ${ride['capacity']}, Current: ${ride['occupation']} \n From: ${ride['start_city']}, \n To: ${ride['end_city']}', style: TextStyle(color: Colors.white)),
-                trailing: Text('Departure: ${ride['departure']} \n Car Plate: ${ride['car_plate']}', style: TextStyle(color: Colors.white)),
+                    'Capacity: ${ride['capacity']}, Current: ${ride['occupation']} \n From: ${ride['start_city']}, \n To: ${ride['end_city']}',
+                    style: TextStyle(color: Colors.white)),
+                trailing: Text(
+                    'Departure: ${ride['departure']} \n Car Plate: ${ride['car_plate']}',
+                    style: TextStyle(color: Colors.white)),
                 onTap: () {
-                  //Add here code to open a ride
+                  // Navigate to RideDetailsPage with databaseReference
                   Navigator.push(
                     context,
-                    MaterialPageRoute(builder: (context) => RideDetailsPage(ride: ride, userEmail: FirebaseAuth.instance.currentUser?.email,)),
+                    MaterialPageRoute(
+                      builder: (context) => RideDetailsPage(
+                        ride: ride,
+                        userEmail: FirebaseAuth.instance.currentUser?.email,
+                        databaseReference: widget.databaseReference,
+                      ),
+                    ),
                   );
-              },
+                },
               ),
             ),
           );
         },
       )
-          : Center(child:Text('No rides available. '))
+          : Center(child: Text('No rides available. ')),
     );
   }
 }
@@ -127,30 +148,28 @@ class _ReadRides extends State<ReadRides> with ChangeNotifier{
 
 
 class RideDetailsPage extends StatelessWidget {
-  final _displayText = 'Ride: ';
+  final String _displayText = 'Ride: ';
   final Map<String, dynamic> ride;
   final String? userEmail;
+  final DatabaseReference databaseReference;
 
-  RideDetailsPage({Key? key, required this.ride, required this.userEmail}) : super(key: key);
+  RideDetailsPage({
+    Key? key,
+    required this.ride,
+    required this.userEmail,
+    required this.databaseReference,
+  }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    bool isDriver = ride['userEmail'] == userEmail;
+    final bool isDriver = ride['userEmail'] == userEmail;
+    final String rideId = ride['rideId'].toString(); // Ensure rideId is a string
 
     return Scaffold(
       backgroundColor: Color(0xFF555481),
       appBar: AppBar(
         backgroundColor: Color(0xFF555481),
         title: Text(_displayText, style: TextStyle(color: Colors.white)),
-        actions: [
-          if (isDriver)
-            IconButton(
-              icon: Icon(Icons.delete, color: Colors.white),
-              onPressed: () {
-                _showConfirmationDialog(context);
-              },
-            ),
-        ],
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16.0),
@@ -163,7 +182,7 @@ class RideDetailsPage extends StatelessWidget {
               style: TextStyle(fontSize: 18.0, color: Colors.white),
             ),
             SizedBox(height: 8.0),
-            Text('Car Plate: ${ride['car_plate']}', style: TextStyle(color: Colors.white)),
+            Text('Car Plate: ${ride['car_plate']}', style: TextStyle(color: Colors.white),),
             SizedBox(height: 16.0),
 
             // Ride Information
@@ -172,11 +191,11 @@ class RideDetailsPage extends StatelessWidget {
               style: TextStyle(fontSize: 16.0, color: Colors.white),
             ),
             SizedBox(height: 8.0),
-            Text('Arrival Time: Not implemented yet', style: TextStyle(color: Colors.white)), // Get arrival time from maps in the future
+            Text('Arrival Time: Not implemented yet', style: TextStyle(color: Colors.white),),
             SizedBox(height: 8.0),
-            Text('Duration: Not implemented yet', style: TextStyle(color: Colors.white)), // Get duration from maps
+            Text('Duration: Not implemented yet', style: TextStyle(color: Colors.white),),
             SizedBox(height: 8.0),
-            Text('Capacity: ${ride['capacity']}, Current: ${ride['current_ocupation']}', style: TextStyle(color: Colors.white)),
+            Text('Capacity: ${ride['capacity']}, Current: ${ride['current_ocupation']}', style: TextStyle(color: Colors.white),),
             SizedBox(height: 16.0),
 
             // Route Information
@@ -185,7 +204,7 @@ class RideDetailsPage extends StatelessWidget {
               style: TextStyle(fontSize: 16.0, color: Colors.white),
             ),
             SizedBox(height: 8.0),
-            Text('Destination: ${ride['end_city']}', style: TextStyle(color: Colors.white)),
+            Text('Destination: ${ride['end_city']}', style: TextStyle(color: Colors.white),),
             SizedBox(height: 16.0),
 
             // Buttons
@@ -200,23 +219,26 @@ class RideDetailsPage extends StatelessWidget {
                 ),
                 ElevatedButton(
                   onPressed: () {
-                    if (!isDriver) {
+                    if (userEmail != ride['userEmail']) {
                       // Join Ride functionality
                     } else {
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(
-                          content: Text(
-                            'Can not join your own ride.',
-                            style: TextStyle(color: Colors.red),
-                          ),
+                          content: Text('Cannot join your own ride.', style: TextStyle(color: Colors.red)),
                         ),
                       );
                     }
                   },
-                  child: Text(
-                    ride['current_ocupation'] == ride['capacity'] ? 'Ride Full' : 'Join Ride',
-                  ),
+                  child: Text(ride['current_ocupation'] == ride['capacity'] ? 'Ride Full' : 'Join Ride'),
                 ),
+                if (isDriver)
+                  ElevatedButton(
+                    onPressed: () {
+                      // Call function to delete the ride
+                      deleteRide(context, rideId, databaseReference);
+                    },
+                    child: Text('End Ride'),
+                  ),
               ],
             ),
           ],
@@ -225,51 +247,22 @@ class RideDetailsPage extends StatelessWidget {
     );
   }
 
-  Future<void> _showConfirmationDialog(BuildContext context) async {
-    return showDialog<void>(
-      context: context,
-      barrierDismissible: false, // user must tap button!
-      builder: (BuildContext context) {
-        return AlertDialog(
-          title: Text('End Ride'),
-          content: SingleChildScrollView(
-            child: ListBody(
-              children: <Widget>[
-                Text('Are you sure you want to end this ride?'),
-              ],
-            ),
-          ),
-          actions: <Widget>[
-            TextButton(
-              child: Text('Cancel'),
-              onPressed: () {
-                Navigator.of(context).pop();
-              },
-            ),
-            TextButton(
-              child: Text('End'),
-              onPressed: () {
-                _deleteRideAndPop(context);
-              },
-            ),
-          ],
-        );
-      },
-    );
-  }
+  // Function to delete the ride
+  void deleteRide(BuildContext context, String rideId, DatabaseReference databaseReference) {
+    DatabaseReference ridesRef = databaseReference.child('rides').child(rideId);
 
-  void _deleteRideAndPop(BuildContext context) {
-    DatabaseReference rideRef = FirebaseDatabase.instance.ref().child('rides').child(ride['rideId'].toString());
-
-    // Remove the ride from the database
-    rideRef.remove().then((_) {
-      // Ride deleted successfully
+    ridesRef.remove().then((_) {
+      // Data removed successfully
       print('Ride deleted successfully');
-      Navigator.of(context).pop();
+      Navigator.pop(context); // Close the details page after deleting
     }).catchError((error) {
-      // Error occurred while deleting the ride
-      print('Error deleting ride: $error');
-      // You might want to show an error message to the user here
+      // Error occurred while removing data
+      print('Error removing ride data: $error');
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Error deleting ride: $error', style: TextStyle(color: Colors.red)),
+        ),
+      );
     });
   }
 }

@@ -66,7 +66,7 @@ class _MyHomePageState extends State<MyHomePage> {
         children: [
           CustomAppBarTop(user: _user,), // Custom app bar goes here
           Expanded(
-            child: ReadRides(database), // Main content goes here
+            child: ReadRides(database.ref()), // Main content goes here
           ),
         ],
       ),
