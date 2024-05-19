@@ -15,8 +15,6 @@ void openForm(BuildContext context) {
   final TextEditingController endCityController = TextEditingController();
   final TextEditingController carPlateController = TextEditingController();
   final TextEditingController departureController = TextEditingController();
-  final TextEditingController durationController = TextEditingController();
-  final TextEditingController arrivalController = TextEditingController();
   final TextEditingController fromFeupController = TextEditingController();
 
   bool isFromFeup = false; // Track the state of the checkbox
@@ -164,44 +162,13 @@ void openForm(BuildContext context) {
                     },
                   ),
                   SizedBox(height: 10),
-                  TextField(
-                    controller: durationController,
-                    decoration: InputDecoration(labelText: 'Duration'),
-                    keyboardType: TextInputType.number,
-                  ),
-                  SizedBox(height: 10),
-                  TextFormField(
-                    controller: arrivalController,
-                    readOnly: true,
-                    decoration: InputDecoration(labelText: 'Arrival'),
-                    onTap: () async {
-                      DateTime? picked = await showDatePicker(
-                        context: context,
-                        initialDate: DateTime.now(),
-                        firstDate: DateTime.now(),
-                        lastDate: DateTime(2100),
-                      );
-                      if (picked != null) {
-                        TimeOfDay? timePicked = await showTimePicker(
-                          context: context,
-                          initialTime: TimeOfDay.fromDateTime(DateTime.now()),
-                        );
-                        if (timePicked != null) {
-                          setState(() {
-                            arrivalController.text =
-                            '${picked.year}-${picked.month.toString().padLeft(2, '0')}-${picked.day.toString().padLeft(2, '0')} ${timePicked.hour.toString().padLeft(2, '0')}:${timePicked.minute.toString().padLeft(2, '0')}:00';
-                          });
-                        }
-                      }
-                    },
-                  ),
                   SizedBox(height: 20),
                   ElevatedButton(
                     onPressed: () {
                       submitForm(context, driverController, capacityController,
                           startLatitudeController, startLongitudeController, endLatitudeController,
                           endLongitudeController, startCityController, endCityController, carPlateController,
-                          departureController, durationController, arrivalController, fromFeupController);
+                          departureController, fromFeupController);
                     },
                     child: Text('Submit'),
                   ),
@@ -219,8 +186,6 @@ void openForm(BuildContext context) {
                       endCityController.dispose();
                       carPlateController.dispose();
                       departureController.dispose();
-                      durationController.dispose();
-                      arrivalController.dispose();
                       fromFeupController.dispose();
                       Navigator.pop(context); // Close the form
                     },
@@ -248,8 +213,6 @@ void submitForm(
     TextEditingController endCityController,
     TextEditingController carPlateController,
     TextEditingController departureController,
-    TextEditingController durationController,
-    TextEditingController arrivalController,
     TextEditingController fromFeupController,
     ) async {
   User? currentUser = FirebaseAuth.instance.currentUser;
@@ -265,8 +228,6 @@ void submitForm(
   String endCity = endCityController.text;
   String carPlate = carPlateController.text;
   String departure = departureController.text;
-  int duration = int.tryParse(durationController.text) ?? 0;
-  String arrival = arrivalController.text;
   bool fromFeup = fromFeupController.text.isNotEmpty ? fromFeupController.text.toLowerCase() == 'true' : false;
 
   // Generate a unique ride ID
@@ -290,8 +251,6 @@ void submitForm(
     'end_city': endCity,
     'car_plate': carPlate,
     'departure': departure,
-    'arrival': arrival,
-    'duration': duration,
     'fromFeup': fromFeup,
     'userEmail' : email,
     'passengers' : passengers

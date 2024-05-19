@@ -47,7 +47,6 @@ class _ReadRides extends State<ReadRides> with ChangeNotifier {
           final capacity = ride['capacity'] as int;
           final occupation = ride['current_ocupation'] as int;
           final departure = ride['departure'] as String;
-          final arrival = ride['arrival'] as String;
           final start_city = ride['start_city'] as String;
           final end_city = ride['end_city'] as String;
           final car_plate = ride['car_plate'] as String;
@@ -65,7 +64,6 @@ class _ReadRides extends State<ReadRides> with ChangeNotifier {
             'capacity': capacity,
             'occupation': occupation,
             'departure': departure,
-            'arrival': arrival,
             'start_city': start_city,
             'end_city': end_city,
             'car_plate': car_plate,
