@@ -138,9 +138,30 @@ void openForm(BuildContext context) {
                   ),
                   SizedBox(height: 10),
                   // Form fields for departure, duration, and arrival
-                  TextField(
+                  TextFormField(
                     controller: departureController,
-                    decoration: InputDecoration(labelText: 'Departure (YYYY-MM-DD HH:MM:SS)'),
+                    readOnly: true,
+                    decoration: InputDecoration(labelText: 'Departure'),
+                    onTap: () async {
+                      DateTime? picked = await showDatePicker(
+                        context: context,
+                        initialDate: DateTime.now(),
+                        firstDate: DateTime.now(),
+                        lastDate: DateTime(2100),
+                      );
+                      if (picked != null) {
+                        TimeOfDay? timePicked = await showTimePicker(
+                          context: context,
+                          initialTime: TimeOfDay.fromDateTime(DateTime.now()),
+                        );
+                        if (timePicked != null) {
+                          setState(() {
+                            departureController.text =
+                            '${picked.year}-${picked.month.toString().padLeft(2, '0')}-${picked.day.toString().padLeft(2, '0')} ${timePicked.hour.toString().padLeft(2, '0')}:${timePicked.minute.toString().padLeft(2, '0')}:00';
+                          });
+                        }
+                      }
+                    },
                   ),
                   SizedBox(height: 10),
                   TextField(
@@ -149,9 +170,30 @@ void openForm(BuildContext context) {
                     keyboardType: TextInputType.number,
                   ),
                   SizedBox(height: 10),
-                  TextField(
+                  TextFormField(
                     controller: arrivalController,
-                    decoration: InputDecoration(labelText: 'Arrival (YYYY-MM-DD HH:MM:SS)'),
+                    readOnly: true,
+                    decoration: InputDecoration(labelText: 'Arrival'),
+                    onTap: () async {
+                      DateTime? picked = await showDatePicker(
+                        context: context,
+                        initialDate: DateTime.now(),
+                        firstDate: DateTime.now(),
+                        lastDate: DateTime(2100),
+                      );
+                      if (picked != null) {
+                        TimeOfDay? timePicked = await showTimePicker(
+                          context: context,
+                          initialTime: TimeOfDay.fromDateTime(DateTime.now()),
+                        );
+                        if (timePicked != null) {
+                          setState(() {
+                            arrivalController.text =
+                            '${picked.year}-${picked.month.toString().padLeft(2, '0')}-${picked.day.toString().padLeft(2, '0')} ${timePicked.hour.toString().padLeft(2, '0')}:${timePicked.minute.toString().padLeft(2, '0')}:00';
+                          });
+                        }
+                      }
+                    },
                   ),
                   SizedBox(height: 20),
                   ElevatedButton(
@@ -209,10 +251,8 @@ void submitForm(
     TextEditingController durationController,
     TextEditingController arrivalController,
     TextEditingController fromFeupController,
-    ) {
-
+    ) async {
   User? currentUser = FirebaseAuth.instance.currentUser;
-
   String? email = currentUser?.email;
 
   String driver = driverController.text;
@@ -229,14 +269,16 @@ void submitForm(
   String arrival = arrivalController.text;
   bool fromFeup = fromFeupController.text.isNotEmpty ? fromFeupController.text.toLowerCase() == 'true' : false;
 
-  int rideId = DateTime.now().millisecondsSinceEpoch;
+  // Generate a unique ride ID
+  String rideId = FirebaseDatabase.instance.ref().child('rides').push().key ?? '';
 
-  // Create a reference to the Firebase database
-  DatabaseReference ridesRef = FirebaseDatabase.instance.ref().child('rides');
+  // Create a reference to the Firebase database for rides
+  DatabaseReference ridesRef = FirebaseDatabase.instance.ref().child('rides').child(rideId);
   List<String> passengers = [];
 
   // Create a data structure representing the ride information
   Map<String, dynamic> rideData = {
+    'rideId': rideId,
     'driver': driver,
     'capacity': capacity,
     'current_ocupation': passengers.length,
@@ -256,7 +298,7 @@ void submitForm(
   };
 
   // Push the ride data to the Firebase database
-  ridesRef.child(rideId.toString()).set(rideData).then((_) {
+  ridesRef.set(rideData).then((_) {
     // Data added successfully
     print('Ride data added to the database');
     Navigator.pop(context); // Close the form

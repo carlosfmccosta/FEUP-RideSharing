@@ -55,7 +55,6 @@ class _UserInfoScreenState extends State<UserInfoScreen> {
       appBar: AppBar(title: Text('Profile',
         style: TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.bold),), centerTitle: true,backgroundColor: Color(0xFF555481), leading: IconButton(icon: Icon(Icons.arrow_back_ios_sharp), color: Colors.white, onPressed: (){Navigator.pop(context);},),
       ),
-      bottomNavigationBar: NewBottomBar(),
       body: SafeArea(
         child: Padding(
           padding: EdgeInsets.all(20.0),
@@ -97,7 +96,8 @@ class _UserInfoScreenState extends State<UserInfoScreen> {
                 ),
                 SizedBox(height: 10),
                 Text(
-                  '😜',
+                  'Hi there! '
+                      'This is your profile page!',
                   style: TextStyle(
                     color: Colors.white,
                     fontSize: 16,
@@ -109,7 +109,7 @@ class _UserInfoScreenState extends State<UserInfoScreen> {
                 ListTile(
                     leading: Icon(Icons.email, color: Colors.white),
                     title: Text(
-                      '${_user.email!}',
+                      _user.email!,
                       style: TextStyle(
                         color: Colors.white,
                         fontSize: 20,
@@ -120,7 +120,7 @@ class _UserInfoScreenState extends State<UserInfoScreen> {
                 ListTile(
                     leading: Icon(Icons.phone, color: Colors.white),
                     title: Text(
-                      '${_user.phoneNumber!}',
+                      _user.phoneNumber ?? 'No phone number synced',
                       style: TextStyle(
                         color: Colors.white,
                         fontSize: 20,
