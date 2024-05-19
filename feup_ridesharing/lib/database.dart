@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:feup_ridesharing/firebase_options.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -68,7 +70,8 @@ class _ReadRides extends State<ReadRides> with ChangeNotifier {
             'end_city': end_city,
             'car_plate': car_plate,
             'fromFeup': fromFeup,
-            'userEmail' : userEmail,
+            'userEmail': userEmail,
+            'rideId': rideId,
             'start_latitude':start_latitude,
             'end_latitude':end_latitude,
             'start_longitude':start_longitude,
@@ -172,125 +175,120 @@ class RideDetailsPage extends StatelessWidget {
     required this.databaseReference,
   }) : super(key: key);
 
-
   @override
   Widget build(BuildContext context) {
-    return FutureBuilder<Map<String, dynamic>>(
-        future: getRoute(ride['start_latitude'], ride['start_longitude'], ride['end_latitude'] , ride['end_longitude']),
-        builder: (context, AsyncSnapshot<Map<String, dynamic>> snapshot) {
-          if (snapshot.connectionState == ConnectionState.waiting){
-            return Scaffold(
+    final bool isDriver = ride['userEmail'] == userEmail;
+    final String rideId = ride['rideId'].toString(); // Ensure rideId is a string
+    return FutureBuilder<Map<String, dynamic>>(future: getRoute(ride['start_latitude'], ride['start_longitude'], ride['end_latitude'] , ride['end_longitude']), builder: (context, AsyncSnapshot<Map<String, dynamic>> snapshot) {
+      if (snapshot.connectionState == ConnectionState.waiting){
+        return Scaffold(
+            backgroundColor: Color(0xFF555481),
+            appBar: AppBar(
               backgroundColor: Color(0xFF555481),
-              appBar: AppBar(
-                backgroundColor: Color(0xFF555481),
-                title: Text(_displayText, style: TextStyle(color: Colors.white)),
-              ),
-              body: Center(
-                child: CircularProgressIndicator(),
-              ),
-            );
-          } else{
-            final duration = snapshot.data!['routes'][0]['duration'];
-            final durationMinutes = (duration/60).toInt();
-            final durationHours = (durationMinutes/60).toInt();
-            final remainingMinutes = durationMinutes - durationHours*60;
-            return Scaffold(
-              backgroundColor: Color(0xFF555481),
-              appBar: AppBar(
-                backgroundColor: Color(0xFF555481),
-                title: Text(_displayText, style: TextStyle(color: Colors.white)),
-                actions: [
-                  Padding(
-                    padding: const EdgeInsets.only(right: 16.0),
-                  ),
-                ],
-              ),
-              body: SingleChildScrollView(
-                padding: const EdgeInsets.all(16.0),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+              title: Text(_displayText, style: TextStyle(color: Colors.white)),
+            ),
+            body: Center(
+              child: CircularProgressIndicator(),
+            ),
+        );
+    }else {
+        final duration = snapshot.data!['routes'][0]['duration'];
+        final durationMinutes = (duration / 60).toInt();
+        final durationHours = (durationMinutes / 60).toInt();
+        final remainingMinutes = durationMinutes - durationHours * 60;
+        return Scaffold(
+          backgroundColor: Color(0xFF555481),
+          appBar: AppBar(
+            backgroundColor: Color(0xFF555481),
+            title: Text(_displayText, style: TextStyle(color: Colors.white)),
+          ),
+          body: SingleChildScrollView(
+            padding: const EdgeInsets.all(16.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // Driver Information
+                Text(
+                  'Driver: ${ride['driver'].toString().toUpperCase()}',
+                  style: TextStyle(fontSize: 18.0, color: Colors.white),
+                ),
+                SizedBox(height: 8.0),
+                Text('Car Plate: ${ride['car_plate']}',
+                  style: TextStyle(color: Colors.white),),
+                SizedBox(height: 16.0),
+
+                // Ride Information
+                Text(
+                  'Departure Time: ${ride['departure']}',
+                  style: TextStyle(fontSize: 16.0, color: Colors.white),
+                ),
+                SizedBox(height: 8.0),
+                Text('Arrival Time: Not implemented yet',
+                  style: TextStyle(color: Colors.white),),
+                SizedBox(height: 8.0),
+                Text(durationHours > 1 ? 'Duration: $durationHours h $remainingMinutes min' : 'Duration: $durationMinutes min',
+                  style: TextStyle(color: Colors.white),),  //Get duration from maps
+                SizedBox(height: 8.0),
+                Text(
+                  'Capacity: ${ride['capacity']}, Current: ${ride['occupation']}',
+                  style: TextStyle(color: Colors.white),),
+                SizedBox(height: 16.0),
+
+                // Route Information
+                Text(
+                  'Origin: ${ride['start_city']}',
+                  style: TextStyle(fontSize: 16.0, color: Colors.white),
+                ),
+                SizedBox(height: 8.0),
+                Text('Destination: ${ride['end_city']}',
+                  style: TextStyle(color: Colors.white),),
+                SizedBox(height: 16.0),
+
+                // Buttons
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
-                    // Driver Information
-                    Text(
-                      'Driver: ${ride['driver'].toString().toUpperCase()}',
-                      style: TextStyle(fontSize: 18.0, color: Colors.white),
+                    ElevatedButton(
+                      onPressed: () {
+                        String mapUrl = 'https://www.openstreetmap.org/directions?engine=osrm_car&route=${ride['start_latitude']},${ride['start_longitude']};${ride['end_latitude']},${ride['end_longitude']}';
+                        Uri uri = Uri.parse(mapUrl);
+                        launchUrl(uri);
+                      },
+                      child: Text('Open in Maps'),
                     ),
-                    SizedBox(height: 8.0),
-                    Text('Car Plate: ${ride['car_plate']}',
-                      style: TextStyle(color: Colors.white),),
-                    SizedBox(height: 16.0),
-
-                    // Ride Information
-                    Text(
-                      'Departure Time: ${ride['departure']}',
-                      style: TextStyle(fontSize: 16.0, color: Colors.white),
+                    ElevatedButton(
+                      onPressed: () {
+                        if (userEmail != ride['userEmail']) {
+                          // Join Ride functionality
+                        } else {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text('Cannot join your own ride.',
+                                  style: TextStyle(color: Colors.red)),
+                            ),
+                          );
+                        }
+                      },
+                      child: Text(ride['current_ocupation'] == ride['capacity']
+                          ? 'Ride Full'
+                          : 'Join Ride'),
                     ),
-                    SizedBox(height: 8.0),
-                    Text('Arrival Time: Not implemented yet',
-                      style: TextStyle(color: Colors.white),),  // Get arrival time from maps in the future
-                    SizedBox(height: 8.0),
-                    Text(durationHours > 1 ? 'Duration: $durationHours h $remainingMinutes min' : 'Duration: $durationMinutes min',
-                      style: TextStyle(color: Colors.white),),  //Get duration from maps
-                    SizedBox(height: 8.0),
-                    Text('Capacity: ${ride['capacity']}, Current: ${ride['occupation']}',
-                      style: TextStyle(color: Colors.white),),
-                    SizedBox(height: 16.0),
-
-                    // Route Information
-                    Text(
-                      'Origin: ${ride['start_city']}',
-                      style: TextStyle(fontSize: 16.0, color: Colors.white),
-                    ),
-                    SizedBox(height: 8.0),
-                    Text('Destination: ${ride['end_city']}',
-                      style: TextStyle(color: Colors.white),),
-                    SizedBox(height: 16.0),
-
-                    // Buttons
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                      children: [
-                        ElevatedButton(
-                          onPressed: () {
-                            String mapUrl = 'https://www.openstreetmap.org/directions?engine=osrm_car&route=${ride['start_latitude']},${ride['start_longitude']};${ride['end_latitude']},${ride['end_longitude']}';
-                            Uri uri = Uri.parse(mapUrl);
-                            launchUrl(uri);
-                          },
-                          child: Text('Open in Maps'),
-                        ),
-                        ElevatedButton(
-                          onPressed: () {
-                            if(userEmail != ride['userEmail']){
-                              if(ride['occupation'] == ride['capacity']){
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                    SnackBar(content: Text('This ride is already full.', style: TextStyle(color: Colors.red),)
-                                    )
-                                );
-                              }
-                              else{
-                                //Send notification to driver + update database
-                              }
-                            }
-                            else{
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                  SnackBar(
-                                    content: Text('Can not join your own ride.', style: TextStyle(color: Colors.red),),
-                                  )
-                              );
-                            }
-                          },
-                          child: Text(
-                            ride['occupation'] == ride['capacity'] ? 'Ride Full' : 'Join Ride',
-                          ),
-                        ),
-                      ],
-                    ),
+                    if (isDriver)
+                      ElevatedButton(
+                        onPressed: () {
+                          // Call function to delete the ride
+                          deleteRide(context, rideId, databaseReference);
+                        },
+                        child: Text('End Ride'),
+                      ),
                   ],
                 ),
-              ),
-            );
-          }
-        });
+              ],
+            ),
+          ),
+        );
+      }
+      });
   }
 
   Future<Map<String, dynamic>> getRoute(String startLat, String startLon, String endLat, String endLon) async {
@@ -301,100 +299,6 @@ class RideDetailsPage extends StatelessWidget {
     } else{
       throw Exception('Failed to fetch route');
     }
-  }
-
-  //This requires the database to be adding users
-  /*
-  Future<String> getUserFCMToken(String userEmail) async {
-    DatabaseReference userRef = FirebaseDatabase.instance.reference().child('users').child(userEmail);
-    DataSnapshot snapshot = await userRef.child('fcmToken').once();
-    return snapshot.value.toString();
-  }
-   */
-
-    final bool isDriver = ride['userEmail'] == userEmail;
-    final String rideId = ride['rideId'].toString(); // Ensure rideId is a string
-
-    return Scaffold(
-      backgroundColor: Color(0xFF555481),
-      appBar: AppBar(
-        backgroundColor: Color(0xFF555481),
-        title: Text(_displayText, style: TextStyle(color: Colors.white)),
-      ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // Driver Information
-            Text(
-              'Driver: ${ride['driver'].toString().toUpperCase()}',
-              style: TextStyle(fontSize: 18.0, color: Colors.white),
-            ),
-            SizedBox(height: 8.0),
-            Text('Car Plate: ${ride['car_plate']}', style: TextStyle(color: Colors.white),),
-            SizedBox(height: 16.0),
-
-            // Ride Information
-            Text(
-              'Departure Time: ${ride['departure']}',
-              style: TextStyle(fontSize: 16.0, color: Colors.white),
-            ),
-            SizedBox(height: 8.0),
-            Text('Arrival Time: Not implemented yet', style: TextStyle(color: Colors.white),),
-            SizedBox(height: 8.0),
-            Text('Duration: Not implemented yet', style: TextStyle(color: Colors.white),),
-            SizedBox(height: 8.0),
-            Text('Capacity: ${ride['capacity']}, Current: ${ride['current_ocupation']}', style: TextStyle(color: Colors.white),),
-            SizedBox(height: 16.0),
-
-            // Route Information
-            Text(
-              'Origin: ${ride['start_city']}',
-              style: TextStyle(fontSize: 16.0, color: Colors.white),
-            ),
-            SizedBox(height: 8.0),
-            Text('Destination: ${ride['end_city']}', style: TextStyle(color: Colors.white),),
-            SizedBox(height: 16.0),
-
-            // Buttons
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              children: [
-                ElevatedButton(
-                  onPressed: () {
-                    // Open map functionality
-                  },
-                  child: Text('Open in Maps'),
-                ),
-                ElevatedButton(
-                  onPressed: () {
-                    if (userEmail != ride['userEmail']) {
-                      // Join Ride functionality
-                    } else {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(
-                          content: Text('Cannot join your own ride.', style: TextStyle(color: Colors.red)),
-                        ),
-                      );
-                    }
-                  },
-                  child: Text(ride['current_ocupation'] == ride['capacity'] ? 'Ride Full' : 'Join Ride'),
-                ),
-                if (isDriver)
-                  ElevatedButton(
-                    onPressed: () {
-                      // Call function to delete the ride
-                      deleteRide(context, rideId, databaseReference);
-                    },
-                    child: Text('End Ride'),
-                  ),
-              ],
-            ),
-          ],
-        ),
-      ),
-    );
   }
 
   // Function to delete the ride
