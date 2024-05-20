@@ -24,7 +24,7 @@ Please contact us!
 Thank you!
 
 - *Alexandre Teixeira Chouzende* (up202207429@edu.fe.up.pt);
-- *Hugo Barbosa* (up202205774@edu.fe.up.pt);
+- *Hugo Alexandre Almeida Barbosa* (up202205774@edu.fe.up.pt);
 - *Carlos Ferreira Marta Carreira da Costa* (up202205908@edu.fe.up.pt);
 - *Miguel Freitas de Oliveira* (up202208340@edu.fe.up.pt);
 - *Rafael Filipe Barbosa da Costa* (up202205013@edu.fe.up.pt).
@@ -250,6 +250,12 @@ At this phase, instead of a complete user story, you can simply implement a smal
   <img src="./images/SprintBacklogRefinement_3.png"/>
 </p>
 
+#### Closure
+
+ <p align="center" justify="center">
+  <img src="./images/sprint2_conclusion.png"/>
+</p>
+
 #### Retrospectives
 
 - What went well?
@@ -263,16 +269,17 @@ At this phase, instead of a complete user story, you can simply implement a smal
   - We couldn't find a way to edit the user information;
   - We had problems understanding how to use flutter;
   - We had problems filtering the rides that were in the database;
+  - We could not implement the Global and private chats, has we had planned;
   - We couldn't implement all the features that we had planned.
   
 - What have we learned?
   - We have learned that it is extremely important to manage the time we have to solve our problems;
   - We also learned that "keeping quiet is useless", i.e. we should raise our doubts and problems related to the use of Flutter and the use of APIs in the project as soon as possible;
   - We should be ready for unforeseen events.
+  - In the end, We learned how to properly work in team.
 
 - What still puzzles us?
-  - How to use flutter?
-  - How to properly use the functions of the added APIs?
+  - How to properly use the functions of the maps API?
   - How to organize the code to avoid smelly code?
   - How to make the application responsive?
   - How to make code fluid and responsible?
@@ -282,8 +289,5 @@ At this phase, instead of a complete user story, you can simply implement a smal
   - Even tho we had more features that we aimed to implement, the team is very happy about how the app turned out and how the group was able to work together so well;
   - All members were important for the completion of the work, and the group is proud of the final result;
   - It was a nice journey!
+  - We feel that we have plenty more capabilities then the ones we were able to show here, and we would enjoy to to this once again, but better, if the opportunity shows up. 
 
-
-## References
-
-The inicial body of this app is from a google codelab written by Filip Hrácek: [Your first Flutter app Google Codelab](https://codelabs.developers.google.com/codelabs/flutter-codelab-first?hl=en#8)
