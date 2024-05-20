@@ -241,27 +241,29 @@ At this phase, instead of a complete user story, you can simply implement a smal
 #### Planning
 
  <p align="center" justify="center">
-  <img src=""/>
+  <img src="./images/SprintPlanning_3.png"/>
 </p>
 
-#### Closure
+#### Product Backlog Refinement
 
  <p align="center" justify="center">
-  <img src=""/>
+  <img src="./images/SprintBacklogRefinement_3.png"/>
 </p>
 
 #### Retrospectives
 
 - What went well?
   - We were able to implement the map in a simple way;
-  - 
-  - 
-
+  - Added unit tests;
+  - We managed to dislay the user information;
+  - We were able to display all the information of a ride;
+  - We worked properly as a team;
+ 
 - What didn’t go so well?
-  - We had a lot of trouble understanding how to connect the database to the app via firebase;
+  - We couldn't find a way to edit the user information;
   - We had problems understanding how to use flutter;
-  - We had problems making changes to the database from inside the app, particularly making it possible for a user to add new rides.
-  - We didn't pay attention to what actually needed to be delivered in this sprint.
+  - We had problems filtering the rides that were in the database;
+  - We couldn't implement all the features that we had planned.
   
 - What have we learned?
   - We have learned that it is extremely important to manage the time we have to solve our problems;
