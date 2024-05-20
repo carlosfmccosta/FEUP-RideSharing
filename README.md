@@ -236,6 +236,50 @@ At this phase, instead of a complete user story, you can simply implement a smal
   - we will also focus on increase the speed of our work.
   - We still need to work better as a team.
 
+### Sprint 3
+
+#### Planning
+
+ <p align="center" justify="center">
+  <img src=""/>
+</p>
+
+#### Closure
+
+ <p align="center" justify="center">
+  <img src=""/>
+</p>
+
+#### Retrospectives
+
+- What went well?
+  - We were able to implement the map in a simple way;
+  - 
+  - 
+
+- What didn’t go so well?
+  - We had a lot of trouble understanding how to connect the database to the app via firebase;
+  - We had problems understanding how to use flutter;
+  - We had problems making changes to the database from inside the app, particularly making it possible for a user to add new rides.
+  - We didn't pay attention to what actually needed to be delivered in this sprint.
+  
+- What have we learned?
+  - We have learned that it is extremely important to manage the time we have to solve our problems;
+  - We also learned that "keeping quiet is useless", i.e. we should raise our doubts and problems related to the use of Flutter and the use of APIs in the project as soon as possible;
+  - We should be ready for unforeseen events.
+
+- What still puzzles us?
+  - How to use flutter?
+  - How to properly use the functions of the added APIs?
+  - How to organize the code to avoid smelly code?
+  - How to make the application responsive?
+  - How to make code fluid and responsible?
+  - How to send notifications to the user?
+
+- What now?
+  - Even tho we had more features that we aimed to implement, the team is very happy about how the app turned out and how the group was able to work together so well;
+  - All members were important for the completion of the work, and the group is proud of the final result;
+  - It was a nice journey!
 
 
 ## References
