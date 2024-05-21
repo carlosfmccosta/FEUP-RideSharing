@@ -6,7 +6,7 @@ void openForm(BuildContext context) {
   // Initialize controllers
   final TextEditingController driverController = TextEditingController();
   final TextEditingController capacityController = TextEditingController();
-  final TextEditingController occupationController = TextEditingController();
+  //final TextEditingController occupationController = TextEditingController();
   final TextEditingController startLatitudeController = TextEditingController();
   final TextEditingController startLongitudeController = TextEditingController();
   final TextEditingController endLatitudeController = TextEditingController();
@@ -50,13 +50,6 @@ void openForm(BuildContext context) {
                   TextField(
                     controller: capacityController,
                     decoration: InputDecoration(labelText: 'Capacity'),
-                    keyboardType: TextInputType.number,
-                  ),
-                  SizedBox(height: 10),
-                  // Form field for current occupation
-                  TextField(
-                    controller: occupationController,
-                    decoration: InputDecoration(labelText: 'Current Occupation'),
                     keyboardType: TextInputType.number,
                   ),
                   SizedBox(height: 10),
@@ -177,7 +170,7 @@ void openForm(BuildContext context) {
                       // Dispose controllers when the bottom sheet is closed
                       driverController.dispose();
                       capacityController.dispose();
-                      occupationController.dispose();
+                      //occupationController.dispose();
                       startLatitudeController.dispose();
                       startLongitudeController.dispose();
                       endLatitudeController.dispose();
