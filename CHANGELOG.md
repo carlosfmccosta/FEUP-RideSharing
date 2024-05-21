@@ -16,17 +16,24 @@ straightforward as possible.
 - See the duration of a ride
 - See all the users subscribed to the ride
 
+![Image](https://github.com/FEUP-LEIC-ES-2023-24/2LEIC10T4/blob/master/images/print1.jpg)
+![Image](https://github.com/FEUP-LEIC-ES-2023-24/2LEIC10T4/blob/master/images/print2.jpg)
+![Image](https://github.com/FEUP-LEIC-ES-2023-24/2LEIC10T4/blob/master/images/print3.jpg)
+
 ### Changed
 
 - Position of Join, leave, end, Open in Maps buttons(responsive)
+![Image](https://github.com/FEUP-LEIC-ES-2023-24/2LEIC10T4/blob/master/images/print2.jpg)
 
 ### Removed
 
 - Chat page
+- Filter icon
+![Image](https://github.com/FEUP-LEIC-ES-2023-24/2LEIC10T4/blob/master/images/print4.jpg)
 
 ### Fixed
 
-- Add ride form
+- Add ride form input validation
 
 
 ## [Sprint2](https://github.com/FEUP-LEIC-ES-2023-24/2LEIC10T4/releases/tag/v.0.2.0-sprint.2) - 2024-05-01
