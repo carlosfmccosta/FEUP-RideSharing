@@ -97,17 +97,6 @@ class _ReadRides extends State<ReadRides> with ChangeNotifier {
       appBar: AppBar(
         backgroundColor: Color(0xFF555481),
         title: Text(_displayText, style: TextStyle(color: Colors.white)),
-        actions: [
-          Padding(
-            padding: const EdgeInsets.only(right: 16.0),
-            child: IconButton(
-              onPressed: () {
-                /*aqui vai o que queremos fazer quando pressioando*/
-              },
-              icon: Icon(Icons.filter_list, size: 32, color: Colors.white),
-            ),
-          )
-        ],
       ),
       body: allRides.isNotEmpty
           ? ListView.builder(
@@ -245,8 +234,10 @@ class RideDetailsPage extends StatelessWidget {
                 SizedBox(height: 16.0),
 
                 // Buttons
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                Wrap(
+                  spacing: 8.0, // Horizontal spacing between buttons
+                  runSpacing: 4.0, // Vertical spacing between lines
+                  alignment: WrapAlignment.center,
                   children: [
                     ElevatedButton(
                       onPressed: () {
@@ -260,22 +251,23 @@ class RideDetailsPage extends StatelessWidget {
                       onPressed: () {
                         if (userEmail != ride['userEmail']) {
                           if(!hasUserJoined(ride['passengers'], userEmail)) {
-                            joinRide(context, rideId, ride['occupation'],
-                                ride['capacity'], databaseReference);
-                          }
-                          else {
+                            joinRide(context, rideId, ride['occupation'], ride['capacity'], databaseReference);
+                          } else {
                             leaveRide(context, rideId, ride['occupation'], databaseReference);
                           }
                         } else {
                           ScaffoldMessenger.of(context).showSnackBar(
                             SnackBar(
-                              content: Text('Cannot join your own ride.',
-                                  style: TextStyle(color: Colors.red)),
+                              content: Text('Cannot join your own ride.', style: TextStyle(color: Colors.red)),
                             ),
                           );
                         }
                       },
-                      child: Text(hasUserJoined(ride['passengers'], userEmail) ? 'Leave Ride' : (ride['current_occupation'] == ride['capacity'] ? 'Ride Full' : 'Join Ride')),
+                      child: Text(
+                        hasUserJoined(ride['passengers'], userEmail)
+                            ? 'Leave Ride'
+                            : (ride['current_occupation'] == ride['capacity'] ? 'Ride Full' : 'Join Ride'),
+                      ),
                     ),
                     if (isDriver)
                       ElevatedButton(

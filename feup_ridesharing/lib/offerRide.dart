@@ -45,8 +45,6 @@ void openForm(BuildContext context) {
                     keyboardType: TextInputType.number,
                   ),
                   SizedBox(height: 10),
-                  // Form field for current occupation
-                  SizedBox(height: 10),
                   // Form fields for start coordinates
                   Text('Start Coordinates:'),
                   Row(

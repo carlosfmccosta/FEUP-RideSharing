@@ -149,13 +149,13 @@ You can go back to the main report here:
   - Added unit tests;
   - We managed to dislay the user information;
   - We were able to display all the information of a ride;
+  - We fortified the validation of user inputs;
   - We worked properly as a team;
  
 - What didn’t go so well?
   - We couldn't find a way to edit the user information;
-  - We had problems understanding how to use flutter;
-  - We had problems filtering the rides that were in the database;
-  - We could not implement the Global and private chats, has we had planned;
+  - We could not implement the Global and private chats, as we had planned;
+  - We could not could not sort and filter the rides, as we had planned;
   - We couldn't implement all the features that we had planned.
   
 - What have we learned?
@@ -172,7 +172,7 @@ You can go back to the main report here:
   - How to send notifications to the user?
 
 - What now?
-  - Even tho we had more features that we aimed to implement, the team is very happy about how the app turned out and how the group was able to work together so well;
+  - Even though we aimed to implement more features, the team is very happy about how the app turned out and how the group was able to work together so well;
   - All members were important for the completion of the work, and the group is proud of the final result;
   - It was a nice journey!
   - We feel that we have plenty more capabilities then the ones we were able to show here, and we would enjoy to to this once again, but better, if the opportunity shows up. 
