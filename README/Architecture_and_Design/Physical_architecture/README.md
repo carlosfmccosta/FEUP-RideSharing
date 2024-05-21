@@ -1,8 +1,8 @@
-# Physical architecture
+# Architecture and Design
 
 You can go back to the main report here:
 
-* [FEUP Ridesharing Development Report]() 
+* [FEUP Ridesharing Development Report](https://github.com/FEUP-LEIC-ES-2023-24/2LEIC10T4/blob/master/README.md)
 
 
 ## Physical architecture
@@ -16,6 +16,6 @@ We used Java to program the application beacuse it is a language that we are use
 We choose the Google OAuth API to make the Login system, because it is very trivial to use. We also used other Google APIs such as Google Maps, Google Routes and Google Places in order to create the Ride management system, since it seemed a very obvioius application of those APIs in the context of our objectives.
 
  <p align="center" justify="center">
-  <img src="./images/deployment.png"/>
+  <img src="https://github.com/FEUP-LEIC-ES-2023-24/2LEIC10T4/blob/master/images/deployment.png"/>
 </p>
 
