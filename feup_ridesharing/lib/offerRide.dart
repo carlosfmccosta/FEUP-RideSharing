@@ -4,9 +4,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 
 void openForm(BuildContext context) {
   // Initialize controllers
-  final TextEditingController driverController = TextEditingController();
   final TextEditingController capacityController = TextEditingController();
-  //final TextEditingController occupationController = TextEditingController();
   final TextEditingController startLatitudeController = TextEditingController();
   final TextEditingController startLongitudeController = TextEditingController();
   final TextEditingController endLatitudeController = TextEditingController();
@@ -39,17 +37,11 @@ void openForm(BuildContext context) {
                     'Offer a Ride',
                     style: Theme.of(context).textTheme.headline6,
                   ),
-                  SizedBox(height: 20),
-                  // Form field for driver (username)
-                  TextField(
-                    controller: driverController,
-                    decoration: InputDecoration(labelText: 'Driver (Username)'),
-                  ),
                   SizedBox(height: 10),
                   // Form field for capacity
                   TextField(
                     controller: capacityController,
-                    decoration: InputDecoration(labelText: 'Capacity'),
+                    decoration: InputDecoration(labelText: 'Capacity (must be a positive integer)'),
                     keyboardType: TextInputType.number,
                   ),
                   SizedBox(height: 10),
@@ -155,34 +147,46 @@ void openForm(BuildContext context) {
                     },
                   ),
                   SizedBox(height: 10),
-                  SizedBox(height: 20),
-                  ElevatedButton(
-                    onPressed: () {
-                      submitForm(context, driverController, capacityController,
-                          startLatitudeController, startLongitudeController, endLatitudeController,
-                          endLongitudeController, startCityController, endCityController, carPlateController,
-                          departureController, fromFeupController);
-                    },
-                    child: Text('Submit'),
+                  Text(
+                    'NOTE: Latitude values must be between -90º and 90º, while Longitude values must be between -180º and 180º.',
+                    style: TextStyle(color: Colors.red),
                   ),
-                  ElevatedButton(
-                    onPressed: () {
-                      // Dispose controllers when the bottom sheet is closed
-                      driverController.dispose();
-                      capacityController.dispose();
-                      //occupationController.dispose();
-                      startLatitudeController.dispose();
-                      startLongitudeController.dispose();
-                      endLatitudeController.dispose();
-                      endLongitudeController.dispose();
-                      startCityController.dispose();
-                      endCityController.dispose();
-                      carPlateController.dispose();
-                      departureController.dispose();
-                      fromFeupController.dispose();
-                      Navigator.pop(context); // Close the form
-                    },
-                    child: Text('Cancel'),
+                  Text(
+                    'Please fill in all fields in order to submit.',
+                    style: TextStyle(color: Colors.red),
+                  ),
+                  SizedBox(height: 20),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    children: [
+                      ElevatedButton(
+                        onPressed: () {
+                          submitForm(context, capacityController,
+                              startLatitudeController, startLongitudeController, endLatitudeController,
+                              endLongitudeController, startCityController, endCityController, carPlateController,
+                              departureController, fromFeupController);
+                        },
+                        child: Text('Submit'),
+                      ),
+                      ElevatedButton(
+                        onPressed: () {
+                          // Dispose controllers when the bottom sheet is closed
+
+                          capacityController.dispose();
+                          startLatitudeController.dispose();
+                          startLongitudeController.dispose();
+                          endLatitudeController.dispose();
+                          endLongitudeController.dispose();
+                          startCityController.dispose();
+                          endCityController.dispose();
+                          carPlateController.dispose();
+                          departureController.dispose();
+                          fromFeupController.dispose();
+                          Navigator.pop(context); // Close the form
+                        },
+                        child: Text('Cancel'),
+                      ),
+                    ],
                   ),
                 ],
               ),
@@ -196,7 +200,6 @@ void openForm(BuildContext context) {
 
 void submitForm(
     BuildContext context,
-    TextEditingController driverController,
     TextEditingController capacityController,
     TextEditingController startLatitudeController,
     TextEditingController startLongitudeController,
@@ -208,15 +211,42 @@ void submitForm(
     TextEditingController departureController,
     TextEditingController fromFeupController,
     ) async {
+  // Check if any field is empty
+  if (capacityController.text.isEmpty ||
+      startLatitudeController.text.isEmpty ||
+      startLongitudeController.text.isEmpty ||
+      endLatitudeController.text.isEmpty ||
+      endLongitudeController.text.isEmpty ||
+      startCityController.text.isEmpty ||
+      endCityController.text.isEmpty ||
+      carPlateController.text.isEmpty ||
+      departureController.text.isEmpty) {
+    // Show error message or alert the user that all fields are required
+    return;
+  }
+
+  // Validate capacity
+  int capacity = int.parse(capacityController.text);
+  if (capacity <= 0) {
+    // Show error message or alert the user that capacity must be a positive integer
+    return;
+  }
+
+  // Validate coordinates
+  double startLatitude = double.parse(startLatitudeController.text);
+  double startLongitude = double.parse(startLongitudeController.text);
+  double endLatitude = double.parse(endLatitudeController.text);
+  double endLongitude = double.parse(endLongitudeController.text);
+  if (!isValidCoordinate(startLatitude, startLongitude) ||
+      !isValidCoordinate(endLatitude, endLongitude)) {
+    // Show error message or alert the user that coordinates are invalid
+    return;
+  }
+
   User? currentUser = FirebaseAuth.instance.currentUser;
   String? email = currentUser?.email;
 
-  String driver = driverController.text;
-  int capacity = int.tryParse(capacityController.text) ?? 0;
-  double startLatitude = double.tryParse(startLatitudeController.text) ?? 0.0;
-  double startLongitude = double.tryParse(startLongitudeController.text) ?? 0.0;
-  double endLatitude = double.tryParse(endLatitudeController.text) ?? 0.0;
-  double endLongitude = double.tryParse(endLongitudeController.text) ?? 0.0;
+  String? driver = currentUser?.displayName;
   String startCity = startCityController.text;
   String endCity = endCityController.text;
   String carPlate = carPlateController.text;
@@ -260,3 +290,18 @@ void submitForm(
     // You might want to show an error message to the user here
   });
 }
+
+// Function to validate coordinates
+bool isValidCoordinate(double latitude, double longitude) {
+  if (latitude < -90 || latitude > 90) {
+    // Latitude is out of range
+    return false;
+  }
+  if (longitude < -180 || longitude > 180) {
+    // Longitude is out of range
+    return false;
+  }
+  // Coordinates are within valid ranges
+  return true;
+}
+
