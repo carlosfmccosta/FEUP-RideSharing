@@ -1,4 +1,4 @@
-# Logical architecture
+# Architecture and Design
 
 You can go back to the main report here:
 
@@ -8,6 +8,6 @@ You can go back to the main report here:
 ## Logical architecture
 
  <p align="center" justify="center">
-  <img src="./images/logical.png"/>
+  <img src="./images/logical.png/">
 </p>
 
