@@ -139,7 +139,7 @@ You can go back to the main report here:
 ### Closure
 
  <p align="center" justify="center">
-  <img src="https://github.com/FEUP-LEIC-ES-2023-24/2LEIC10T4/blob/master/images/sprint2_conclusion.png"/>
+  <img src="https://github.com/FEUP-LEIC-ES-2023-24/2LEIC10T4/blob/master/images/sprint3_conclusion.png"/>
 </p>
 
 ### Retrospectives
