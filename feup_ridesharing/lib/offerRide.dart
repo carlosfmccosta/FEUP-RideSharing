@@ -3,7 +3,6 @@ import 'package:firebase_database/firebase_database.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
 void openForm(BuildContext context) {
-  // Initialize controllers
   final TextEditingController capacityController = TextEditingController();
   final TextEditingController startLatitudeController = TextEditingController();
   final TextEditingController startLongitudeController = TextEditingController();
@@ -15,7 +14,7 @@ void openForm(BuildContext context) {
   final TextEditingController departureController = TextEditingController();
   final TextEditingController fromFeupController = TextEditingController();
 
-  bool isFromFeup = false; // Track the state of the checkbox
+  bool isFromFeup = false;
 
   showModalBottomSheet(
     context: context,
@@ -38,14 +37,12 @@ void openForm(BuildContext context) {
                     style: Theme.of(context).textTheme.headline6,
                   ),
                   SizedBox(height: 10),
-                  // Form field for capacity
                   TextField(
                     controller: capacityController,
                     decoration: InputDecoration(labelText: 'Capacity (must be a positive integer)'),
                     keyboardType: TextInputType.number,
                   ),
                   SizedBox(height: 10),
-                  // Form fields for start coordinates
                   Text('Start Coordinates:'),
                   Row(
                     children: [
@@ -67,7 +64,6 @@ void openForm(BuildContext context) {
                     ],
                   ),
                   SizedBox(height: 10),
-                  // Form fields for end coordinates
                   Text('End Coordinates:'),
                   Row(
                     children: [
@@ -89,7 +85,6 @@ void openForm(BuildContext context) {
                     ],
                   ),
                   SizedBox(height: 10),
-                  // Form fields for start and end cities
                   TextField(
                     controller: startCityController,
                     decoration: InputDecoration(labelText: 'Start City'),
@@ -114,13 +109,11 @@ void openForm(BuildContext context) {
                     ],
                   ),
                   SizedBox(height: 10),
-                  // Form field for car plate
                   TextField(
                     controller: carPlateController,
                     decoration: InputDecoration(labelText: 'Car Plate'),
                   ),
                   SizedBox(height: 10),
-                  // Form fields for departure, duration, and arrival
                   TextFormField(
                     controller: departureController,
                     readOnly: true,
@@ -170,7 +163,6 @@ void openForm(BuildContext context) {
                       ),
                       ElevatedButton(
                         onPressed: () {
-                          // Dispose controllers when the bottom sheet is closed
 
                           capacityController.dispose();
                           startLatitudeController.dispose();
@@ -182,7 +174,7 @@ void openForm(BuildContext context) {
                           carPlateController.dispose();
                           departureController.dispose();
                           fromFeupController.dispose();
-                          Navigator.pop(context); // Close the form
+                          Navigator.pop(context);
                         },
                         child: Text('Cancel'),
                       ),
@@ -211,7 +203,6 @@ void submitForm(
     TextEditingController departureController,
     TextEditingController fromFeupController,
     ) async {
-  // Check if any field is empty
   if (capacityController.text.isEmpty ||
       startLatitudeController.text.isEmpty ||
       startLongitudeController.text.isEmpty ||
@@ -221,25 +212,20 @@ void submitForm(
       endCityController.text.isEmpty ||
       carPlateController.text.isEmpty ||
       departureController.text.isEmpty) {
-    // Show error message or alert the user that all fields are required
     return;
   }
 
-  // Validate capacity
   int capacity = int.parse(capacityController.text);
   if (capacity <= 0) {
-    // Show error message or alert the user that capacity must be a positive integer
     return;
   }
 
-  // Validate coordinates
   double startLatitude = double.parse(startLatitudeController.text);
   double startLongitude = double.parse(startLongitudeController.text);
   double endLatitude = double.parse(endLatitudeController.text);
   double endLongitude = double.parse(endLongitudeController.text);
   if (!isValidCoordinate(startLatitude, startLongitude) ||
       !isValidCoordinate(endLatitude, endLongitude)) {
-    // Show error message or alert the user that coordinates are invalid
     return;
   }
 
@@ -253,14 +239,11 @@ void submitForm(
   String departure = departureController.text;
   bool fromFeup = fromFeupController.text.isNotEmpty ? fromFeupController.text.toLowerCase() == 'true' : false;
 
-  // Generate a unique ride ID
   String rideId = FirebaseDatabase.instance.ref().child('rides').push().key ?? '';
 
-  // Create a reference to the Firebase database for rides
   DatabaseReference ridesRef = FirebaseDatabase.instance.ref().child('rides').child(rideId);
   List<String> passengers = [];
 
-  // Create a data structure representing the ride information
   Map<String, dynamic> rideData = {
     'rideId': rideId,
     'driver': driver,
@@ -279,29 +262,21 @@ void submitForm(
     'passengers' : passengers
   };
 
-  // Push the ride data to the Firebase database
   ridesRef.set(rideData).then((_) {
-    // Data added successfully
     print('Ride data added to the database');
-    Navigator.pop(context); // Close the form
+    Navigator.pop(context);
   }).catchError((error) {
-    // Error occurred while adding data
     print('Error adding ride data: $error');
-    // You might want to show an error message to the user here
   });
 }
 
-// Function to validate coordinates
 bool isValidCoordinate(double latitude, double longitude) {
   if (latitude < -90 || latitude > 90) {
-    // Latitude is out of range
     return false;
   }
   if (longitude < -180 || longitude > 180) {
-    // Longitude is out of range
     return false;
   }
-  // Coordinates are within valid ranges
   return true;
 }
 

@@ -73,9 +73,9 @@ class _MyHomePageState extends State<MyHomePage> {
       backgroundColor: Color(0xFF555481),
       body: Column(
         children: [
-          CustomAppBarTop(user: _user,), // Custom app bar goes here
+          CustomAppBarTop(user: _user,),
           Expanded(
-            child: ReadRides(database.ref()), // Main content goes here
+            child: ReadRides(database.ref()),
           ),
         ],
       ),
@@ -84,38 +84,7 @@ class _MyHomePageState extends State<MyHomePage> {
   }
 }
 
-/*
-class CustomAppBarBottom extends StatelessWidget{
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [
-            Colors.white,
-            Colors.grey.withOpacity(0.7), // Light purple with opacity// Solid light purple
-          ],
-        ),
-      ),
-      padding: EdgeInsets.fromLTRB(16.0, 20.0, 16.0, 16.0), // Adjust the padding here
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          IconButton(
-            onPressed: () {
 
-            },
-            icon: Icon(Icons.message), // Example icon
-            color: Colors.black, // Set desired color for icon
-          ),
-        ],
-      ),
-    );
-  }
-}
-*/
 
 class MyAppState extends ChangeNotifier {}
 
@@ -145,8 +114,6 @@ class CustomAppBarTop extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          // Left side of the app bar (profile pic)
-
           IconButton(
             onPressed: () {
               Navigator.push(
@@ -178,7 +145,6 @@ class CustomAppBarTop extends StatelessWidget {
               color: Colors.white,
             ),
           ),
-          // Right side of the app bar (other elements)
         ],
       ),
     );

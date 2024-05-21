@@ -170,7 +170,7 @@ class RideDetailsPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bool isDriver = ride['userEmail'] == userEmail;
-    final String rideId = ride['rideId'].toString(); // Ensure rideId is a string
+    final String rideId = ride['rideId'].toString();
     return FutureBuilder<Map<String, dynamic>>(future: getRoute(ride['start_latitude'], ride['start_longitude'], ride['end_latitude'] , ride['end_longitude']), builder: (context, AsyncSnapshot<Map<String, dynamic>> snapshot) {
       if (snapshot.connectionState == ConnectionState.waiting){
         return Scaffold(
@@ -199,7 +199,6 @@ class RideDetailsPage extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Driver Information
                 Text(
                   'Driver: ${ride['driver'].toString().toUpperCase()}',
                   style: TextStyle(fontSize: 18.0, color: Colors.white),
@@ -208,22 +207,18 @@ class RideDetailsPage extends StatelessWidget {
                 Text('Car Plate: ${ride['car_plate']}',
                   style: TextStyle(color: Colors.white),),
                 SizedBox(height: 16.0),
-
-                // Ride Information
                 Text(
                   'Departure Time: ${ride['departure']}',
                   style: TextStyle(fontSize: 16.0, color: Colors.white),
                 ),
                 SizedBox(height: 8.0),
                 Text(durationHours > 1 ? 'Duration: $durationHours h $remainingMinutes min' : 'Duration: $durationMinutes min',
-                  style: TextStyle(color: Colors.white),),  //Get duration from maps
+                  style: TextStyle(color: Colors.white),),
                 SizedBox(height: 8.0),
                 Text(
                   'Capacity: ${ride['capacity']}, Current: ${ride['occupation']}',
                   style: TextStyle(color: Colors.white),),
                 SizedBox(height: 16.0),
-
-                // Route Information
                 Text(
                   'Origin: ${ride['start_city']}',
                   style: TextStyle(fontSize: 16.0, color: Colors.white),
@@ -232,11 +227,9 @@ class RideDetailsPage extends StatelessWidget {
                 Text('Destination: ${ride['end_city']}',
                   style: TextStyle(color: Colors.white),),
                 SizedBox(height: 16.0),
-
-                // Buttons
                 Wrap(
-                  spacing: 8.0, // Horizontal spacing between buttons
-                  runSpacing: 4.0, // Vertical spacing between lines
+                  spacing: 8.0,
+                  runSpacing: 4.0,
                   alignment: WrapAlignment.center,
                   children: [
                     ElevatedButton(
@@ -272,7 +265,6 @@ class RideDetailsPage extends StatelessWidget {
                     if (isDriver)
                       ElevatedButton(
                         onPressed: () {
-                          // Call function to delete the ride
                           deleteRide(context, rideId, databaseReference);
                         },
                         child: Text('End Ride'),
@@ -294,7 +286,6 @@ class RideDetailsPage extends StatelessWidget {
                           ride['passengers'][index],
                           style: TextStyle(color: Colors.white),
                         ),
-                        // Add more user information here if needed
                       ),
                     ),
                   ),
@@ -368,7 +359,6 @@ class RideDetailsPage extends StatelessWidget {
             'passengers': null,
           });
         }
-        // Data updated successfully
         print('Left the ride successfully');
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
@@ -377,7 +367,6 @@ class RideDetailsPage extends StatelessWidget {
         );
       }
     } catch (error) {
-      // Error occurred while updating data
       print('Error updating ride data: $error');
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -401,16 +390,13 @@ class RideDetailsPage extends StatelessWidget {
     }
   }
 
-  // Function to delete the ride
   void deleteRide(BuildContext context, String rideId, DatabaseReference databaseReference) {
     DatabaseReference ridesRef = databaseReference.child('rides').child(rideId);
 
     ridesRef.remove().then((_) {
-      // Data removed successfully
       print('Ride deleted successfully');
-      Navigator.pop(context); // Close the details page after deleting
+      Navigator.pop(context);
     }).catchError((error) {
-      // Error occurred while removing data
       print('Error removing ride data: $error');
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
