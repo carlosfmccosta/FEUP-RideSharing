@@ -8,6 +8,6 @@ You can go back to the main report here:
 ## Logical architecture
 
  <p align="center" justify="center">
-  <img src="./images/logical.png/">
+  <img src="https://github.com/FEUP-LEIC-ES-2023-24/2LEIC10T4/blob/master/images/logical.png">
 </p>
 
