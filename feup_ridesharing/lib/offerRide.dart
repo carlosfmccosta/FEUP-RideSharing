@@ -210,7 +210,7 @@ void submitForm(
       endCityController.text.isEmpty ||
       carPlateController.text.isEmpty ||
       departureController.text.isEmpty) {
-    showErrorDialog(context, 'All fields are required.');
+    // Show error message or alert the user that all fields are required
     return;
   }
 
