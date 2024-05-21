@@ -2,7 +2,7 @@
 
 You can go back to the main report here:
 
-* [FEUP Ridesharing Development Report]()
+* [FEUP Ridesharing Development Report](https://github.com/FEUP-LEIC-ES-2023-24/2LEIC10T4/blob/master/README.md)
 
 
 ## Sprint 0
@@ -33,13 +33,13 @@ You can go back to the main report here:
 ### Planning
 
  <p align="center" justify="center">
-  <img src="./images/SprintPlanning_1.png"/>
+  <img src="https://github.com/FEUP-LEIC-ES-2023-24/2LEIC10T4/blob/master/images/SprintPlanning_1.png"/>
 </p>
 
 ### Closure
 
  <p align="center" justify="center">
-  <img src="./images/sprint1_conclusion.png"/>
+  <img src="https://github.com/FEUP-LEIC-ES-2023-24/2LEIC10T4/blob/master/images/sprint1_conclusion.png"/>
 </p>
 
 ### Retrospectives
@@ -77,19 +77,19 @@ You can go back to the main report here:
 ### Planning
 
  <p align="center" justify="center">
-  <img src="./images/SprintPlanning_2.png"/>
+  <img src="https://github.com/FEUP-LEIC-ES-2023-24/2LEIC10T4/blob/master/images/SprintPlanning_2.png"/>
 </p>
 
 ### Product Backlog Refinement
 
  <p align="center" justify="center">
-  <img src="./images/SprintBacklogRefinement_2.png"/>
+  <img src="https://github.com/FEUP-LEIC-ES-2023-24/2LEIC10T4/blob/master/images/SprintBacklogRefinement_2.png"/>
 </p>
 
 ### Closure
 
  <p align="center" justify="center">
-  <img src="./images/sprint2_conclusion.png"/>
+  <img src="https://github.com/FEUP-LEIC-ES-2023-24/2LEIC10T4/blob/master/images/sprint2_conclusion.png"/>
 </p>
 
 ### Retrospectives
@@ -127,19 +127,19 @@ You can go back to the main report here:
 ### Planning
 
  <p align="center" justify="center">
-  <img src="./images/SprintPlanning_3.png"/>
+  <img src="https://github.com/FEUP-LEIC-ES-2023-24/2LEIC10T4/blob/master/images/SprintPlanning_3.png"/>
 </p>
 
 ### Product Backlog Refinement
 
  <p align="center" justify="center">
-  <img src="./images/SprintBacklogRefinement_3.png"/>
+  <img src="https://github.com/FEUP-LEIC-ES-2023-24/2LEIC10T4/blob/master/images/SprintBacklogRefinement_3.png"/>
 </p>
 
 ### Closure
 
  <p align="center" justify="center">
-  <img src="./images/sprint2_conclusion.png"/>
+  <img src="https://github.com/FEUP-LEIC-ES-2023-24/2LEIC10T4/blob/master/images/sprint2_conclusion.png"/>
 </p>
 
 ### Retrospectives
