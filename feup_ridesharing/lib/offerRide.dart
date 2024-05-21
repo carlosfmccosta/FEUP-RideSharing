@@ -41,7 +41,7 @@ void openForm(BuildContext context) {
                   // Form field for capacity
                   TextField(
                     controller: capacityController,
-                    decoration: InputDecoration(labelText: 'Capacity'),
+                    decoration: InputDecoration(labelText: 'Capacity (must be a positive integer)'),
                     keyboardType: TextInputType.number,
                   ),
                   SizedBox(height: 10),
@@ -149,33 +149,46 @@ void openForm(BuildContext context) {
                     },
                   ),
                   SizedBox(height: 10),
-                  SizedBox(height: 20),
-                  ElevatedButton(
-                    onPressed: () {
-                      submitForm(context, capacityController,
-                          startLatitudeController, startLongitudeController, endLatitudeController,
-                          endLongitudeController, startCityController, endCityController, carPlateController,
-                          departureController, fromFeupController);
-                    },
-                    child: Text('Submit'),
+                  Text(
+                    'NOTE: Latitude values must be between -90º and 90º, while Longitude values must be between -180º and 180º.',
+                    style: TextStyle(color: Colors.red),
                   ),
-                  ElevatedButton(
-                    onPressed: () {
-                      // Dispose controllers when the bottom sheet is closed
+                  Text(
+                    'Please fill in all fields in order to submit.',
+                    style: TextStyle(color: Colors.red),
+                  ),
+                  SizedBox(height: 20),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    children: [
+                      ElevatedButton(
+                        onPressed: () {
+                          submitForm(context, capacityController,
+                              startLatitudeController, startLongitudeController, endLatitudeController,
+                              endLongitudeController, startCityController, endCityController, carPlateController,
+                              departureController, fromFeupController);
+                        },
+                        child: Text('Submit'),
+                      ),
+                      ElevatedButton(
+                        onPressed: () {
+                          // Dispose controllers when the bottom sheet is closed
 
-                      capacityController.dispose();
-                      startLatitudeController.dispose();
-                      startLongitudeController.dispose();
-                      endLatitudeController.dispose();
-                      endLongitudeController.dispose();
-                      startCityController.dispose();
-                      endCityController.dispose();
-                      carPlateController.dispose();
-                      departureController.dispose();
-                      fromFeupController.dispose();
-                      Navigator.pop(context); // Close the form
-                    },
-                    child: Text('Cancel'),
+                          capacityController.dispose();
+                          startLatitudeController.dispose();
+                          startLongitudeController.dispose();
+                          endLatitudeController.dispose();
+                          endLongitudeController.dispose();
+                          startCityController.dispose();
+                          endCityController.dispose();
+                          carPlateController.dispose();
+                          departureController.dispose();
+                          fromFeupController.dispose();
+                          Navigator.pop(context); // Close the form
+                        },
+                        child: Text('Cancel'),
+                      ),
+                    ],
                   ),
                 ],
               ),
