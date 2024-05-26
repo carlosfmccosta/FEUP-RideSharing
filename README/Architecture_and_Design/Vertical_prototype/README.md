@@ -6,8 +6,9 @@ You can go back to the main report here:
 
 
 ## Vertical prototype
-To help on validating all the architectural, design and technological decisions made, we usually implement a vertical prototype, a thin vertical slice of the system integrating as much technologies we can.
+Our prototipe is the parcial impolementation of the ride management system.
+In this version, it is only possible to view all the rides avaliable, witch were added directly to the database in order to test this functionality.
 
-In this subsection please describe which feature, or part of it, you have implemented, and how, together with a snapshot of the user interface, if applicable.
+[Vertical Prototipe](https://github.com/FEUP-LEIC-ES-2023-24/2LEIC10T4/releases/tag/v.0.1.0-sprint.1)
 
-At this phase, instead of a complete user story, you can simply implement a small part of a feature that demonstrates thay you can use the technology, for example, show a screen with the app credits (name and authors).
+![Image](https://github.com/FEUP-LEIC-ES-2023-24/2LEIC10T4/blob/master/images/print4.jpg)
