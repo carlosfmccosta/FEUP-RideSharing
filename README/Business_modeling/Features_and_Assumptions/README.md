@@ -8,15 +8,16 @@ You can go back to the main report here:
 ## Features and Assumptions
 
 With this app, you can:
-- **Offer** rides to other UP students that might be going the same way. 
-- **Take** rides offered by other UP students.
-- **Visualize** which rides are closest to you.
-- **Check** the student page of the students offering rides.
-- **Talk** to other users.
+- **Offer** rides to other UP students.
+- **Log** in and out with any of your google emails.
+- **Take** rides offered by other students.
+- **Visualize** all the rides avaliable for you.
+- **View** in a map the each ride.
+- **See** all the details of any ride.
+- **Check** your profile page.
+- **Cancel** any reservation or ride.
 
 Our app makes use of the following **APIs**:
 - **Google OAuth**
-- **Google Maps**
-- **Google Routes**
-- **Googke Places**
+- **OpenStreet Maps**
 
